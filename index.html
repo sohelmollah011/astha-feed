@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,51 +9,58 @@
 @media(prefers-color-scheme:dark){:root{--bg:#111713;--card:#1b241e;--ink:#e7eee9;--line:#3b4a41}}
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;padding-bottom:80px}
-header{background:var(--g);color:#fff;padding:14px;font-size:20px;font-weight:700}
+header{background:var(--g);color:#fff;padding:14px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:12px}
+#menuToggle{width:44px;min-width:44px;margin:0;padding:6px;font-size:23px;background:transparent;border:1px solid rgba(255,255,255,.45)}
+#title{flex:1}
 section{padding:12px}
 input,select,textarea,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:6px}
 button{background:var(--g);color:#fff;border:0}
 .row{display:flex;gap:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}
 pre{white-space:pre-wrap;font:inherit;margin:0}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;max-width:520px;margin:auto;padding:6px;background:var(--card)}
+nav{position:fixed;z-index:20;top:0;bottom:0;left:0;width:250px;max-width:82vw;display:flex;flex-direction:column;gap:8px;padding:76px 12px 12px;background:var(--card);box-shadow:4px 0 18px #0002;transform:translateX(-110%);transition:transform .22s ease}
+nav.open{transform:translateX(0)}
+nav button{text-align:left;padding:12px 14px}
+#drawerShade{position:fixed;inset:0;background:#0007;z-index:19}
+#drawerShade[hidden]{display:none!important}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header id="title">Kahena Premix Plant</header>
-<section id="login"><p id="msg">লোড হচ্ছে… ইন্টারনেট চালু রাখুন।</p><button id="in" hidden>Google দিয়ে লগইন</button><div id="wait" hidden><button onclick="location.reload()">আবার দেখুন</button><button id="out3">লগআউট</button></div></section>
+<header><button id="menuToggle" aria-label="Open menu">☰</button><span id="title">Kahena Premix Plant</span></header>
+<section id="login"><p id="msg">Loading… Please keep the internet connected.</p><button id="in" hidden>Sign in with Google</button><div id="wait" hidden><button onclick="location.reload()">Try Again</button><button id="out3">Log Out</button></div></section>
+<div id="drawerShade" hidden></div>
 <main id="app" hidden>
 <section id="home">
 <div class="row"><input type="date" id="date"><select id="shift"></select></div>
 <datalist id="list"></datalist>
 <div id="rows"></div>
-<button id="add">+ প্রোডাক্ট যোগ করুন</button>
+<button id="add">+ Add Product</button>
 <div class="row"><input id="load" inputmode="decimal" placeholder="Load (kg)"><input id="unload" inputmode="decimal" placeholder="Unload (kg)"></div>
-<textarea id="note" placeholder="মন্তব্য"></textarea>
+<textarea id="note" placeholder="Notes"></textarea>
 <div class="box"><pre id="out"></pre></div>
-<div class="row"><button id="save">সেভ</button><button id="copy">কপি</button><button id="wa">WhatsApp</button></div>
+<div class="row"><button id="save">Save</button><button id="copy">Copy</button><button id="wa">WhatsApp</button></div>
 </section>
 <section id="monthly" hidden>
 <input type="month" id="month">
-<div class="row"><button id="byDay">দিন অনুযায়ী</button><button id="byProduct">প্রোডাক্ট অনুযায়ী</button></div>
+<div class="row"><button id="byDay">By Day</button><button id="byProduct">By Product</button></div>
 <div id="report"></div>
 </section>
 <section id="settings" hidden>
 <div id="adminOnly" hidden>
-<h3>ইউজার অনুমোদন</h3><div id="members"></div>
-<label>কোম্পানির নাম<input id="company"></label>
-<label>শিফট ১<input id="s0"></label>
-<label>শিফট ২<input id="s1"></label>
-<label>প্রোডাক্ট (প্রতি লাইনে: নাম = মোট ব্যাচ)<textarea id="products" rows="10" placeholder="প্রোডাক্ট ক = 50"></textarea></label>
-<button id="saveSet">সেটিংস সেভ</button>
-<button id="backup">ব্যাকআপ ডাউনলোড</button>
-<label>রিস্টোর<input type="file" id="restore" accept=".json"></label>
+<h3>User Approval</h3><div id="members"></div>
+<label>Company Name<input id="company"></label>
+<label>Shift 1<input id="s0"></label>
+<label>Shift 2<input id="s1"></label>
+<label>Products (one per line: name = batch amount)<textarea id="products" rows="10" placeholder="Product A = 50"></textarea></label>
+<button id="saveSet">Settings Save</button>
+<button id="backup">Download Backup</button>
+<label>Restore<input type="file" id="restore" accept=".json"></label>
 </div>
-<button id="out2">লগআউট</button>
+<button id="out2">Log Out</button>
 <p style="text-align:center">Powered by Sohel Mollah</p>
 </section>
-<nav><button data-p="home">হোম</button><button data-p="monthly">মান্থলি</button><button data-p="settings">সেটিংস</button></nav>
+<nav id="drawer"><button data-p="home">Home</button><button data-p="monthly">Monthly Report</button><button data-p="settings">Settings</button></nav>
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -75,7 +82,7 @@ const dmy=d=>d.split('-').reverse().join('/');
 let uid,set={company:'Kahena Premix Plant',shifts:['A','B'],products:[]},ready=false,dirty=false,seq=0,last='';
 const ref=(...p)=>doc(db,...p);
 let isAdmin=false;
-const fail=e=>alert('কাজটি হয়নি: '+(e.code||e.message));
+const fail=e=>alert('Action failed: '+(e.code||e.message));
 
 $('in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 $('out3').onclick=$('out2').onclick=()=>signOut(auth).then(()=>location.reload());
@@ -88,7 +95,7 @@ onAuthStateChanged(auth,async u=>{
     if(!isAdmin){
       const m=await getDoc(ref('members',uid));
       if(!m.exists())await setDoc(ref('members',uid),{name:u.displayName||'',email:u.email,approved:false});
-      if(!m.data()?.approved){$('login').hidden=false;$('wait').hidden=false;$('msg').textContent='অনুমোদনের অপেক্ষায়: '+u.email;return}
+      if(!m.data()?.approved){$('login').hidden=false;$('wait').hidden=false;$('msg').textContent='Waiting for approval: '+u.email;return}
     }
     $('adminOnly').hidden=!isAdmin;
     const s=await getDoc(ref('data','settings'));
@@ -102,7 +109,7 @@ onAuthStateChanged(auth,async u=>{
 
 function applySettings(){
   $('title').textContent=$('company').value=set.company;
-  $('shift').innerHTML=set.shifts.map((s,i)=>`<option value="${i}">শিফট ${esc(s)}</option>`).join('');
+  $('shift').innerHTML=set.shifts.map((s,i)=>`<option value="${i}">Shift ${esc(s)}</option>`).join('');
   $('s0').value=set.shifts[0];$('s1').value=set.shifts[1];
   $('products').value=set.products.map(p=>p.name+' = '+p.batch).join('\n');
   $('list').innerHTML=set.products.map(p=>`<option value="${esc(p.name)}">`).join('');
@@ -110,8 +117,8 @@ function applySettings(){
 
 function addRow(r={name:'',batch:'',count:''}){
   const d=document.createElement('div');d.className='box';
-  d.innerHTML=`<div class="row"><input class="n" list="list" placeholder="প্রোডাক্ট বাছাই করুন"><button style="width:48px" aria-label="মুছুন">✕</button></div>
-  <div class="row"><input class="b" inputmode="decimal" placeholder="মোট ব্যাচ">×<input class="c" inputmode="decimal" placeholder="ব্যাচ সংখ্যা">=<input class="t" readonly aria-label="গুণফল"></div>`;
+  d.innerHTML=`<div class="row"><input class="n" list="list" placeholder="Select Product"><button style="width:48px" aria-label="Delete">✕</button></div>
+  <div class="row"><input class="b" inputmode="decimal" placeholder="Batch Amount">×<input class="c" inputmode="decimal" placeholder="Batch Count">=<input class="t" readonly aria-label="Product total"></div>`;
   const q=c=>d.querySelector(c);
   q('.n').value=r.name;q('.b').value=r.batch;q('.c').value=r.count;
   q('.n').oninput=()=>{const p=set.products.find(p=>p.name===q('.n').value);if(p)q('.b').value=p.batch;update()};
@@ -125,7 +132,7 @@ const total=rows=>round(rows.reduce((a,r)=>a+(r.name?num(r.batch)*num(r.count):0
 function update(){
   [...$('rows').children].forEach(d=>d.querySelector('.t').value=round(num(d.querySelector('.b').value)*num(d.querySelector('.c').value)));
   const rows=readRows();
-  $('out').textContent=[set.company,'তারিখ: '+dmy($('date').value),'শিফট: '+set.shifts[$('shift').value],...lines(rows),'মোট: '+total(rows)+' ব্যাচ','Load: '+($('load').value||0)+' kg','Unload: '+($('unload').value||0)+' kg',...($('note').value?['মন্তব্য: '+$('note').value]:[])].join('\n');
+  $('out').textContent=[set.company,'Date: '+dmy($('date').value),'Shift: '+set.shifts[$('shift').value],...lines(rows),'Total: '+total(rows)+' batches','Load: '+($('load').value||0)+' kg','Unload: '+($('unload').value||0)+' kg',...($('note').value?['Notes: '+$('note').value]:[])].join('\n');
 }
 $('home').addEventListener('input',e=>{if(!['date','shift'].includes(e.target.id)){dirty=true;update()}});
 $('add').onclick=()=>{addRow();update()};
@@ -142,24 +149,24 @@ async function openEntry(){
   ready=true;dirty=false;update();
 }
 function change(){
-  if(dirty&&!confirm('সেভ না করা লেখা মুছে যাবে। এগোবেন?')){[$('date').value,$('shift').value]=last.split('_');return}
+  if(dirty&&!confirm('Unsaved changes will be lost. Continue?')){[$('date').value,$('shift').value]=last.split('_');return}
   openEntry().catch(fail);
 }
 $('date').onchange=$('shift').onchange=change;
 
 $('save').onclick=async()=>{
-  if(!ready||!$('date').value)return alert('হিসাব এখনো লোড হয়নি।');
+  if(!ready||!$('date').value)return alert('The entry has not finished loading.');
   try{
     await setDoc(ref('entries',last),{date:$('date').value,shift:Number($('shift').value),rows:readRows().filter(r=>r.name),load:$('load').value,unload:$('unload').value,note:$('note').value});
-    dirty=false;alert('সেভ হয়েছে');
+    dirty=false;alert('Saved successfully.');
   }catch(e){fail(e)}
 };
-$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>alert('কপি হয়েছে'),fail);
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>alert('Copied successfully.'),fail);
 $('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('out').textContent));
 
 let view='day',entries=[];
 async function loadMonth(){
-  const m=$('month').value;$('report').textContent='লোড হচ্ছে…';
+  const m=$('month').value;$('report').textContent='Loading…';
   try{
     const s=await getDocs(query(collection(db,'entries'),where('date','>=',m+'-01'),where('date','<=',m+'-31')));
     if(m!==$('month').value)return;
@@ -168,24 +175,25 @@ async function loadMonth(){
   }catch(e){$('report').textContent='';fail(e)}
 }
 function showReport(){
-  if(!entries.length){$('report').textContent='এই মাসে কোনো হিসাব নেই।';return}
+  if(!entries.length){$('report').textContent='No records found for this month.';return}
   const sum=k=>round(entries.reduce((a,e)=>a+num(e[k]),0));
-  const head=`<div class="box"><b>মাসের মোট Load: ${sum('load')} kg<br>মাসের মোট Unload: ${sum('unload')} kg</b></div>`;
+  const production=round(entries.reduce((a,e)=>a+total(e.rows),0));
+  const head=`<div class="box"><b>Total Load: ${sum('load')} kg<br>Total Unload: ${sum('unload')} kg<br>Total Production: ${production} batches</b></div>`;
   if(view==='product'){
     const t={};
     entries.forEach(e=>e.rows.forEach(r=>t[r.name]=round((t[r.name]||0)+num(r.batch)*num(r.count))));
-    $('report').innerHTML=head+Object.entries(t).map(([n,v])=>`<div class="box">${esc(n)} : <b>${v}</b> ব্যাচ</div>`).join('');
+    $('report').innerHTML=head+Object.entries(t).map(([n,v])=>`<div class="box">${esc(n)} : <b>${v}</b> batches</div>`).join('');
     return;
   }
-  $('report').innerHTML=head+entries.map(e=>`<div class="box"><b>${dmy(e.date)}, শিফট ${esc(set.shifts[e.shift])}</b><pre>${esc([...lines(e.rows),'মোট: '+total(e.rows)+' ব্যাচ','Load: '+(e.load||0)+' kg, Unload: '+(e.unload||0)+' kg',e.note].join('\n'))}</pre><div class="row"><button data-edit="${esc(e.id)}">এডিট</button>${isAdmin?`<button data-del="${esc(e.id)}">ডিলিট</button>`:''}</div></div>`).join('');
+  $('report').innerHTML=head+entries.map(e=>`<div class="box"><b>${dmy(e.date)}, Shift ${esc(set.shifts[e.shift])}</b><pre>${esc([...lines(e.rows),'Total: '+total(e.rows)+' batches','Load: '+(e.load||0)+' kg, Unload: '+(e.unload||0)+' kg',e.note].join('\n'))}</pre><div class="row"><button data-edit="${esc(e.id)}">Edit</button>${isAdmin?`<button data-del="${esc(e.id)}">Delete</button>`:''}</div></div>`).join('');
 }
 $('report').onclick=async ev=>{
   const {edit,del}=ev.target.dataset;
   if(edit){
-    if(dirty&&!confirm('হোমের সেভ না করা লেখা মুছে যাবে। এগোবেন?'))return;
+    if(dirty&&!confirm('Unsaved Home changes will be lost. Continue?'))return;
     [$('date').value,$('shift').value]=edit.split('_');show('home');openEntry().catch(fail);
   }
-  if(del&&confirm('এই হিসাব মুছে ফেলবেন?')){
+  if(del&&confirm('Delete this entry?')){
     try{await deleteDoc(ref('entries',del));if(del===last){dirty=false;await openEntry()}await loadMonth()}catch(e){fail(e)}
   }
 };
@@ -199,21 +207,25 @@ function show(p){
 }
 async function loadMembers(){
   const s=await getDocs(collection(db,'members'));
-  $('members').innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="box">${esc(m.name)}<br>${esc(m.email)}<button data-id="${esc(d.id)}" data-ok="${m.approved?'':'1'}">${m.approved?'বাতিল করুন':'অনুমোদন দিন'}</button></div>`}).join('')||'কোনো নতুন ইউজার নেই।';
+  $('members').innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="box">${esc(m.name)}<br>${esc(m.email)}<button data-id="${esc(d.id)}" data-ok="${m.approved?'':'1'}">${m.approved?'Revoke Approval':'Approve'}</button></div>`}).join('')||'No new users.';
 }
 $('members').onclick=async e=>{
   const {id,ok}=e.target.dataset;
   if(!id)return;
   try{await setDoc(ref('members',id),{approved:!!ok},{merge:true});await loadMembers()}catch(x){fail(x)}
 };
-document.querySelector('nav').onclick=e=>{if(e.target.dataset.p)show(e.target.dataset.p)};
+const drawer=$('drawer'),shade=$('drawerShade');
+function closeDrawer(){drawer.classList.remove('open');shade.hidden=true}
+$('menuToggle').onclick=()=>{drawer.classList.toggle('open');shade.hidden=!drawer.classList.contains('open')};
+shade.onclick=closeDrawer;
+drawer.onclick=e=>{if(e.target.dataset.p){show(e.target.dataset.p);closeDrawer()}};
 
 $('saveSet').onclick=async()=>{
   const products=$('products').value.split('\n').map(l=>{const [name,batch='']=l.split('=');return{name:name.trim(),batch:String(num(batch.trim()))}}).filter(p=>p.name);
   const next={company:$('company').value.trim()||'Kahena Premix Plant',shifts:[$('s0').value.trim()||'A',$('s1').value.trim()||'B'],products};
   try{
     await setDoc(ref('data','settings'),next);
-    const i=$('shift').value;set=next;applySettings();$('shift').value=i;update();alert('সেভ হয়েছে');
+    const i=$('shift').value;set=next;applySettings();$('shift').value=i;update();alert('Saved successfully.');
   }catch(e){fail(e)}
 };
 $('backup').onclick=async()=>{
@@ -227,11 +239,11 @@ $('backup').onclick=async()=>{
 $('restore').onchange=async ev=>{
   try{
     const b=JSON.parse(await ev.target.files[0].text());
-    if(!b.set||!Array.isArray(b.entries))throw new Error('ভুল ফাইল');
-    if(!confirm('ব্যাকআপের হিসাব বর্তমান হিসাবের উপর বসবে। এগোবেন?'))return;
+    if(!b.set||!Array.isArray(b.entries))throw new Error('Invalid backup file');
+    if(!confirm('The backup data will replace the current settings and entries. Continue?'))return;
     await setDoc(ref('data','settings'),b.set);
     for(const e of b.entries)await setDoc(ref('entries',e.id),e.data);
-    alert('রিস্টোর হয়েছে');location.reload();
+    alert('Backup restored successfully.');location.reload();
   }catch(e){fail(e)}
 };
 </script>
