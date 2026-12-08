@@ -169,13 +169,15 @@ async function loadMonth(){
 }
 function showReport(){
   if(!entries.length){$('report').textContent='এই মাসে কোনো হিসাব নেই।';return}
+  const sum=k=>round(entries.reduce((a,e)=>a+num(e[k]),0));
+  const head=`<div class="box"><b>মাসের মোট Load: ${sum('load')} kg<br>মাসের মোট Unload: ${sum('unload')} kg</b></div>`;
   if(view==='product'){
     const t={};
     entries.forEach(e=>e.rows.forEach(r=>t[r.name]=round((t[r.name]||0)+num(r.batch)*num(r.count))));
-    $('report').innerHTML=Object.entries(t).map(([n,v])=>`<div class="box">${esc(n)} : <b>${v}</b> ব্যাচ</div>`).join('');
+    $('report').innerHTML=head+Object.entries(t).map(([n,v])=>`<div class="box">${esc(n)} : <b>${v}</b> ব্যাচ</div>`).join('');
     return;
   }
-  $('report').innerHTML=entries.map(e=>`<div class="box"><b>${dmy(e.date)}, শিফট ${esc(set.shifts[e.shift])}</b><pre>${esc([...lines(e.rows),'মোট: '+total(e.rows)+' ব্যাচ','Load: '+(e.load||0)+' kg, Unload: '+(e.unload||0)+' kg',e.note].join('\n'))}</pre><div class="row"><button data-edit="${esc(e.id)}">এডিট</button>${isAdmin?`<button data-del="${esc(e.id)}">ডিলিট</button>`:''}</div></div>`).join('');
+  $('report').innerHTML=head+entries.map(e=>`<div class="box"><b>${dmy(e.date)}, শিফট ${esc(set.shifts[e.shift])}</b><pre>${esc([...lines(e.rows),'মোট: '+total(e.rows)+' ব্যাচ','Load: '+(e.load||0)+' kg, Unload: '+(e.unload||0)+' kg',e.note].join('\n'))}</pre><div class="row"><button data-edit="${esc(e.id)}">এডিট</button>${isAdmin?`<button data-del="${esc(e.id)}">ডিলিট</button>`:''}</div></div>`).join('');
 }
 $('report').onclick=async ev=>{
   const {edit,del}=ev.target.dataset;
