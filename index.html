@@ -1,300 +1,1504 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kahena Premix Plant</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f7faf6;--card:#fff;--ink:#191c1a;--sub:#3f4943;--line:#bfc9c2;--g:#0b5d43;--g2:#17a673;--dk:#00442f;--soft:#e7f3ec}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101412;--card:#1d201e;--ink:#e0e3df;--sub:#bfc9c2;--line:#3f4943;--g:#14a572;--g2:#60dda5;--dk:#0b5d43;--soft:#193027}}
-:root[data-theme=dark]{--bg:#101412;--card:#1d201e;--ink:#e0e3df;--sub:#bfc9c2;--line:#3f4943;--g:#14a572;--g2:#60dda5;--dk:#0b5d43;--soft:#193027}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:560px;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.45 "Instrument Sans","Noto Sans Bengali",system-ui,sans-serif}
-.ms{font-family:"Material Symbols Outlined";font-weight:400;font-size:22px;line-height:1;vertical-align:middle;display:inline-block;width:1em;overflow:hidden;white-space:nowrap}
-h1,h2,h3{font-family:"Wix Madefor Display","Instrument Sans",sans-serif;margin:0}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:0 12px;height:60px;background:linear-gradient(90deg,var(--dk),#0b5d43 55%,#006c49);color:#fff;box-shadow:0 3px 12px #0004}
-header h1{font-size:17px}header small{display:block;opacity:.85;font-size:11px}
-header .logo{width:36px;height:36px;border-radius:10px;background:#ffffff26;display:grid;place-items:center}
-header button{width:40px;min-height:40px;margin:0;padding:0;border-radius:50%;background:transparent;box-shadow:none}
-header #title{flex:1;min-width:0}
-#role{background:#ffffff26;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600}
-#banner{background:linear-gradient(135deg,var(--dk),#0b5d43 55%,#006c49);color:#fff;padding:32px 24px;border-radius:0 0 24px 24px;box-shadow:0 4px 14px #0004}
-#banner h1{font-size:28px;margin-top:10px}#banner p{margin:4px 0 0;opacity:.9}
-#banner .logo{width:48px;height:48px;border-radius:12px;background:#ffffff26;display:grid;place-items:center}
-section{padding:14px}
-#login{margin:20px 14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
-#login h2{font-size:22px}#login p{color:var(--sub)}
-.f{position:relative;margin-top:12px}.f .ms{position:absolute;left:12px;top:12px;color:var(--sub)}.f input{padding-left:42px}.f .eye{position:absolute;right:4px;top:4px;left:auto;width:40px;min-height:40px;background:none;color:var(--sub);box-shadow:none;padding:0}
-.or{text-align:center;color:var(--sub);margin:14px 0 4px}
-input,select,textarea,button{font:inherit;width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:8px}
-input:focus,select:focus,textarea:focus{outline:2px solid #17a67355;border-color:var(--g)}
-button{background:linear-gradient(120deg,#0b5d43,#17a673);color:#fff;border:0;font-weight:600;cursor:pointer;box-shadow:0 2px 6px #0003}
-button.ghost,#forgot,#in{background:var(--card);color:var(--g);border:1px solid var(--line);box-shadow:none}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;box-shadow:0 2px 8px #0001}
-pre{white-space:pre-wrap;font:inherit;margin:0}
-h3{margin:18px 0 6px;font-size:16px;border-left:4px solid var(--g2);padding-left:8px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cards .box{margin:0;border-top:4px solid var(--g2);color:var(--sub)}
-.cards b{display:block;font-size:24px;font-family:"Wix Madefor Display",sans-serif;color:var(--g)}
-.cards .box:first-child{grid-column:1/-1;color:#ffffffd9;border:0;background:linear-gradient(120deg,#0b5d43,#17a673)}.cards .box:first-child b{color:#fff;font-size:34px}
-.bar{height:10px;background:linear-gradient(90deg,var(--g),var(--g2));border-radius:6px;margin:2px 0 8px}
-nav{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:82vw;padding:16px 12px;background:var(--card);z-index:20;transform:translateX(-110%);transition:transform .22s cubic-bezier(.2,0,0,1);overflow-y:auto;border-radius:0 24px 24px 0;box-shadow:4px 0 20px #0006}
-nav.open{transform:none}nav+#bd{display:none;position:fixed;inset:0;background:#0007;z-index:15}nav.open+#bd{display:block}
-nav strong{display:flex;align-items:center;gap:8px;font:700 18px "Wix Madefor Display",sans-serif;color:var(--g);padding:6px 8px 14px}
-nav button{display:flex;align-items:center;gap:12px;margin:2px 0;background:none;color:var(--ink);box-shadow:none;border-radius:14px;text-align:left}
-nav button.on{background:var(--soft);color:var(--g)}
-[hidden]{display:none!important}
-@media print{header,nav,#bd,#banner,#monthly>:not(#report),#report button{display:none!important}body{background:#fff;color:#000}.box{box-shadow:none}}
-</style>
-</head>
-<body>
-<div id="banner"><div class="logo"><span class="ms">factory</span></div><h1>Kahena Premix Plant</h1><p>Production Management System</p></div>
-<header id="hdr" hidden><button id="menu" aria-label="Menu"><span class="ms">menu</span></button><div class="logo"><span class="ms">factory</span></div><div id="title">Kahena Premix Plant</div><span id="role"></span><button id="theme" aria-label="Theme"><span class="ms">dark_mode</span></button></header>
-<section id="login"><h2>Welcome Back</h2><p>Sign in with your approved plant account.</p><p id="msg">Loading… please stay online.</p><div id="pw" hidden><div class="f"><span class="ms">person</span><input id="user" placeholder="User ID or email" autocomplete="username"></div><div class="f"><span class="ms">lock</span><input id="pass" type="password" placeholder="Password" autocomplete="current-password"><button type="button" class="eye" id="eye"><span class="ms">visibility</span></button></div><button id="signin">Sign in</button><button id="forgot">Forgot password?</button><div class="or">or</div></div><button id="in" hidden>Sign in with Google</button><div id="wait" hidden><button onclick="location.reload()">Check again</button><button id="out3">Log out</button></div></section>
-<main id="app" hidden>
-<section id="dash" hidden></section>
-<section id="home" hidden>
-<div class="row"><input type="date" id="date"><select id="shift"></select></div>
-<datalist id="list"></datalist>
-<div id="rows"></div>
-<button id="add">+ Add product</button>
-<div class="row"><input id="load" inputmode="decimal" placeholder="Load (kg)"><input id="unload" inputmode="decimal" placeholder="Unload (kg)"></div>
-<textarea id="note" placeholder="Notes"></textarea>
-<div class="box"><pre id="out"></pre></div>
-<div class="row"><button id="save">Save</button><button id="copy">Copy</button><button id="wa">WhatsApp</button></div>
-</section>
-<section id="monthly" hidden>
-<label>Month<input type="month" id="month"></label><div class="row"><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label></div>
-<div class="row"><button id="pdf">PDF</button><button id="excel">Excel</button><button id="share">WhatsApp</button></div>
-<div id="report"></div>
-</section>
-<section id="products_page" hidden><h3>Products</h3><div id="padmin"><label>Products (one per line: name = batch amount)<textarea id="products" rows="10" placeholder="Product A = 50"></textarea></label>
-<button id="saveProd">Save products</button></div><div id="plist"></div></section>
-<section id="users" hidden><h3>User approval</h3><div id="members"></div></section>
-<section id="help" hidden><h3>Help</h3><div class="box">1. Add products in Products.<br>2. Choose date and shift in Production entry.<br>3. Add products and batch count, then Save.<br>4. Download reports as PDF or Excel.</div><p style="text-align:center">Powered by Sohel Mollah</p></section>
-<section id="settings" hidden>
-<div id="adminOnly" hidden>
-<label>Company name<input id="company"></label>
-<label>Shift 1<input id="s0"></label>
-<label>Shift 2<input id="s1"></label>
-<button id="saveSet">Save settings</button>
-<button id="backup">Download backup</button>
-<label>Restore<input type="file" id="restore" accept=".json"></label>
-</div>
-<button id="out2">Log out</button>
-<p style="text-align:center">Powered by Sohel Mollah</p>
-</section>
-<nav><strong><span class="ms">factory</span>Kahena Premix</strong><button data-p="dash"><span class="ms">dashboard</span>Dashboard</button><button data-p="home"><span class="ms">edit_note</span>Production entry</button><button data-p="monthly"><span class="ms">calendar_month</span>Monthly report</button><button data-p="yearly"><span class="ms">bar_chart</span>Yearly report</button><button data-p="products_page"><span class="ms">inventory_2</span>Products</button><button data-p="users"><span class="ms">group</span>Users</button><button data-p="settings"><span class="ms">settings</span>Settings</button><button data-p="help"><span class="ms">help</span>Help</button></nav><div id="bd"></div>
-</main>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-const app=initializeApp({
-apiKey:"AIzaSyCRKFsH9R1QM_qkVN27PgbQ99DuCyQrHeY",
-authDomain:"kahena-premix.firebaseapp.com",
-projectId:"kahena-premix",
-storageBucket:"kahena-premix.firebasestorage.app",
-messagingSenderId:"270505382878",
-appId:"1:270505382878:web:5dd3fe9003b1e72410c34f"});
-const auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const num=v=>Number(String(v).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)))||0;
-const round=n=>Math.round(n*1000)/1000;
-const dmy=d=>d.split('-').reverse().join('/');
-let uid,set={company:'Kahena Premix Plant',shifts:['A','B'],products:[]},ready=false,dirty=false,seq=0,last='';
-const ref=(...p)=>doc(db,...p);
-let isAdmin=false;
-const fail=e=>alert('Failed: '+(e.code||e.message));
-
-const email=()=>{const v=$('user').value.trim();return v.includes('@')?v:v+'@kahena.local'};
-$('signin').onclick=()=>signInWithEmailAndPassword(auth,email(),$('pass').value).catch(fail);
-$('forgot').onclick=()=>sendPasswordResetEmail(auth,email()).then(()=>alert('If the account exists, a reset email was sent.'),fail);
-const root=document.documentElement;try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
-$('theme').onclick=()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
-$('eye').onclick=()=>{const p=$('pass');p.type=p.type==='password'?'text':'password'};
-$('menu').onclick=()=>document.querySelector('nav').classList.toggle('open');
-$('in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
-$('out3').onclick=$('out2').onclick=()=>signOut(auth).then(()=>location.reload());
-onAuthStateChanged(auth,async u=>{
-  $('login').hidden=!!u;$('app').hidden=true;$('in').hidden=$('pw').hidden=!!u;$('msg').textContent='';
-  if(!u)return;
-  uid=u.uid;
-  try{
-    isAdmin=await getDoc(ref('admin','check')).then(()=>true,e=>{if(e.code==='permission-denied')return false;throw e});
-    if(!isAdmin){
-      const m=await getDoc(ref('members',uid));
-      if(!m.exists())await setDoc(ref('members',uid),{name:u.displayName||'',email:u.email,approved:false});
-      if(!m.data()?.approved){$('login').hidden=false;$('banner').hidden=false;$('wait').hidden=false;$('msg').textContent='Waiting for approval: '+u.email;return}
-    }
-    $('adminOnly').hidden=$('padmin').hidden=!isAdmin;
-    document.querySelector('[data-p=users]').hidden=!isAdmin;
-    const s=await getDoc(ref('data','settings'));
-    if(s.exists())set=s.data();
-    $('app').hidden=false;$('hdr').hidden=$('banner').hidden=false;$('banner').hidden=true;$('role').textContent=isAdmin?'Admin':'User';applySettings();
-    const n=new Date(),today=new Date(n-n.getTimezoneOffset()*60000).toISOString().slice(0,10);
-    $('date').value=today;$('month').value=today.slice(0,7);setRange();
-    await openEntry();show('dash');
-  }catch(e){fail(e)}
-});
-
-function applySettings(){
-  $('title').textContent=$('company').value=set.company;
-  $('shift').innerHTML=set.shifts.map((s,i)=>`<option value="${i}">Shift ${esc(s)}</option>`).join('');
-  $('s0').value=set.shifts[0];$('s1').value=set.shifts[1];
-  $('products').value=set.products.map(p=>p.name+' = '+p.batch).join('\n');
-  $('list').innerHTML=set.products.map(p=>`<option value="${esc(p.name)}">`).join('');
-}
-
-function addRow(r={name:'',batch:'',count:''}){
-  const d=document.createElement('div');d.className='box';
-  d.innerHTML=`<div class="row"><input class="n" list="list" placeholder="Select product"><button style="width:48px" aria-label="Remove">✕</button></div>
-  <div class="row"><input class="b" inputmode="decimal" placeholder="Batch amount">×<input class="c" inputmode="decimal" placeholder="Batch count">=<input class="t" readonly aria-label="Total"></div>`;
-  const q=c=>d.querySelector(c);
-  q('.n').value=r.name;q('.b').value=r.batch;q('.c').value=r.count;
-  q('.n').oninput=()=>{const p=set.products.find(p=>p.name===q('.n').value);if(p)q('.b').value=p.batch;update()};
-  q('button').onclick=()=>{d.remove();dirty=true;update()};
-  $('rows').append(d);
-}
-const readRows=()=>[...$('rows').children].map(d=>({name:d.querySelector('.n').value.trim(),batch:d.querySelector('.b').value,count:d.querySelector('.c').value}));
-const lines=rows=>rows.filter(r=>r.name).map((r,i)=>`${i+1}. ${r.name} : ${num(r.batch)} × ${num(r.count)} = ${round(num(r.batch)*num(r.count))}`);
-const total=rows=>round(rows.reduce((a,r)=>a+(r.name?num(r.batch)*num(r.count):0),0));
-
-function update(){
-  [...$('rows').children].forEach(d=>d.querySelector('.t').value=round(num(d.querySelector('.b').value)*num(d.querySelector('.c').value)));
-  const rows=readRows();
-  $('out').textContent=[set.company,'Date: '+dmy($('date').value),'Shift: '+set.shifts[$('shift').value],...lines(rows),'Total: '+total(rows)+'','Load: '+($('load').value||0)+' kg','Unload: '+($('unload').value||0)+' kg',...($('note').value?['Notes: '+$('note').value]:[])].join('\n');
-}
-$('home').addEventListener('input',e=>{if(!['date','shift'].includes(e.target.id)){dirty=true;update()}});
-$('add').onclick=()=>{addRow();update()};
-
-async function openEntry(){
-  const mine=++seq;ready=false;
-  last=$('date').value+'_'+$('shift').value;
-  $('rows').innerHTML='';$('load').value=$('unload').value=$('note').value='';
-  const s=await getDoc(ref('entries',last));
-  if(mine!==seq)return;
-  const e=s.data();
-  if(e){e.rows.forEach(addRow);$('load').value=e.load;$('unload').value=e.unload;$('note').value=e.note}
-  else addRow();
-  ready=true;dirty=false;update();
-}
-function change(){
-  if(dirty&&!confirm('Unsaved changes will be lost. Continue?')){[$('date').value,$('shift').value]=last.split('_');return}
-  openEntry().catch(fail);
-}
-$('date').onchange=$('shift').onchange=change;
-
-$('save').onclick=async()=>{
-  if(!ready||!$('date').value)return alert('Entry is not loaded yet.');
-  try{
-    await setDoc(ref('entries',last),{date:$('date').value,shift:Number($('shift').value),rows:readRows().filter(r=>r.name),load:$('load').value,unload:$('unload').value,note:$('note').value,by:auth.currentUser.email});
-    dirty=false;alert('Saved');
-  }catch(e){fail(e)}
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kahena Premix Plant — Production Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-deep-green': '#0B5D43',
+        'brand-emerald': '#17A673',
+        'light-primary': '#00442F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5D43',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7EFABF',
+        'light-on-secondary-container': '#003824',
+        'light-tertiary': '#632825',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD7',
+        'light-on-tertiary-container': '#3B0909',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-info': '#006398',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#CCE5FF',
+        'light-on-info-container': '#001D31',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#191C1A',
+        'light-surface': '#F7FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEFEA',
+        'light-surface-container-high': '#E6E9E5',
+        'light-surface-container-highest': '#E0E3DF',
+        'light-on-surface': '#191C1A',
+        'light-surface-variant': '#DBE5DD',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7973',
+        'light-outline-variant': '#BFC9C2',
+        'light-inverse-surface': '#2D312F',
+        'light-inverse-on-surface': '#EFF2ED',
+        'light-inverse-primary': '#8DD5B4',
+        'dark-primary': '#8DD5B4',
+        'dark-on-primary': '#003827',
+        'dark-primary-container': '#0B5D43',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#60DDA5',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#14A572',
+        'dark-on-secondary-container': '#002113',
+        'dark-tertiary': '#FFB3AD',
+        'dark-on-tertiary': '#561E1B',
+        'dark-tertiary-container': '#803E3A',
+        'dark-on-tertiary-container': '#FFDAD7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-info': '#93CCFF',
+        'dark-on-info': '#003351',
+        'dark-info-container': '#004B73',
+        'dark-on-info-container': '#CCE5FF',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E3DF',
+        'dark-surface': '#101412',
+        'dark-surface-dim': '#0B0F0D',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E0E3DF',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BFC9C2',
+        'dark-outline': '#89938C',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#E0E3DF',
+        'dark-inverse-on-surface': '#2D312F',
+        'dark-inverse-primary': '#206A4F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
 };
-$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>alert('Copied'),fail);
-$('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('out').textContent));
-
-let entries=[],range='';
-function setRange(){const m=$('month').value,[y,n]=m.split('-');$('from').value=m+'-01';$('to').value=m+'-'+new Date(y,n,0).getDate()}
-const fetchRange=async(a,b)=>(await getDocs(query(collection(db,'entries'),where('date','>=',a),where('date','<=',b)))).docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.id.localeCompare(y.id));
-const sum=(l,f)=>round(l.reduce((a,e)=>a+f(e),0));
-const stats=l=>[['Production',sum(l,e=>total(e.rows))],['Load (kg)',sum(l,e=>num(e.load))],['Unload (kg)',sum(l,e=>num(e.unload))],...set.shifts.map((s,i)=>['Shift '+s,sum(l.filter(e=>e.shift===i),e=>total(e.rows))])];
-const products=l=>{const t={};l.forEach(e=>e.rows.forEach(r=>t[r.name]=round((t[r.name]||0)+num(r.batch)*num(r.count))));return Object.entries(t).sort((a,b)=>b[1]-a[1])};
-const cards=l=>'<div class="cards">'+stats(l).map(([k,v])=>`<div class="box">${esc(k)}<b>${v}</b></div>`).join('')+'</div>';
-const plist=l=>'<h3>Product-wise production</h3>'+products(l).map(([n,v])=>`<div class="box">${esc(n)}: <b>${v}</b></div>`).join('');
-async function loadDash(){
-  const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),m=today.slice(0,7);
-  const l=await fetchRange(m+'-01',m+'-31');
-  const days={};l.forEach(e=>days[e.date]=round((days[e.date]||0)+total(e.rows)));
-  const max=Math.max(1,...Object.values(days)),missing=[];
-  for(let d=1;d<=Number(today.slice(8));d++){const date=m+'-'+String(d).padStart(2,'0');set.shifts.forEach((s,i)=>{if(!l.some(e=>e.id===date+'_'+i))missing.push(dmy(date)+' '+s)})}
-  $('dash').innerHTML='<h3>Today</h3>'+cards(l.filter(e=>e.date===today))+'<h3>This month</h3>'+cards(l)+'<h3>Daily production</h3>'+Object.entries(days).map(([d,v])=>`<div>${dmy(d)}: ${v}<div class="bar" style="width:${v/max*100}%"></div></div>`).join('')+plist(l)+`<h3>Missing entries</h3><div class="box">${esc(missing.join(', ')||'None')}</div>`;
-}
-async function loadMonth(){
-  const key=$('from').value+'|'+$('to').value;range=key;entries=[];$('report').textContent='Loading…';
-  try{const l=await fetchRange(...key.split('|'));if(range!==key)return;entries=l;showReport()}catch(e){$('report').textContent='';fail(e)}
-}
-const title=()=>`${set.company}: ${dmy($('from').value)} - ${dmy($('to').value)}`;
-function showReport(){
-  if(!entries.length){$('report').textContent='No entries for these dates.';return}
-  $('report').innerHTML=`<h3>${esc(title())}</h3>`+cards(entries)+plist(entries)+'<h3>Date-wise details</h3>'+entries.map(e=>`<div class="box"><b>${dmy(e.date)}, Shift ${esc(set.shifts[e.shift])}</b><pre>${esc([...lines(e.rows),'Total: '+total(e.rows),'Load: '+(e.load||0)+' kg, Unload: '+(e.unload||0)+' kg',e.note,e.by?'Saved by: '+e.by:''].filter(Boolean).join('\n'))}</pre><div class="row"><button data-edit="${esc(e.id)}">Edit</button>${isAdmin?`<button data-del="${esc(e.id)}">Delete</button>`:''}</div></div>`).join('');
-}
-$('pdf').onclick=()=>entries.length?window.print():alert('No data');
-$('share').onclick=()=>entries.length?window.open('https://wa.me/?text='+encodeURIComponent([title(),...stats(entries).map(x=>x.join(': ')),...products(entries).map(x=>x.join(': '))].join('\n'))):alert('No data');
-$('excel').onclick=async()=>{
-  if(!entries.length)return alert('No data');
-  try{
-    if(!window.XLSX)await new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';t.onload=ok;t.onerror=()=>no(new Error('Excel library did not load'));document.head.append(t)});
-    const X=window.XLSX,w=X.utils.book_new(),add=(n,a)=>X.utils.book_append_sheet(w,X.utils.aoa_to_sheet(a),n);
-    add('Summary',[[title()],...stats(entries),[],['Product','Production'],...products(entries)]);
-    add('Details',[['Date','Shift','Product','Batch amount','Batch count','Total'],...entries.flatMap(e=>e.rows.map(r=>[dmy(e.date),set.shifts[e.shift],r.name,num(r.batch),num(r.count),round(num(r.batch)*num(r.count))]))]);
-    add('Load Unload',[['Date','Shift','Load','Unload','Notes'],...entries.map(e=>[dmy(e.date),set.shifts[e.shift],num(e.load),num(e.unload),e.note])]);
-    X.writeFile(w,'report-'+$('from').value+'.xlsx');
-  }catch(e){fail(e)}
-};
-$('report').onclick=async ev=>{
-  const {edit,del}=ev.target.dataset;
-  if(edit){
-    if(dirty&&!confirm('Unsaved changes will be lost. Continue?'))return;
-    [$('date').value,$('shift').value]=edit.split('_');show('home');openEntry().catch(fail);
-  }
-  if(del&&confirm('Delete this entry?')){
-    try{await deleteDoc(ref('entries',del));if(del===last){dirty=false;await openEntry()}await loadMonth()}catch(e){fail(e)}
-  }
-};
-$('month').onchange=()=>{setRange();loadMonth()};
-$('from').onchange=$('to').onchange=loadMonth;
-function show(p){
-  document.querySelector('nav').classList.remove('open');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  if(p==='yearly'){const y=$('month').value.slice(0,4);$('from').value=y+'-01-01';$('to').value=y+'-12-31';p='monthly';loadMonth()}
-  else if(p==='monthly'){setRange();loadMonth()}
-  ['dash','home','monthly','products_page','users','settings','help'].forEach(id=>$(id).hidden=id!==p);
-  if(p==='products_page')$('plist').innerHTML=set.products.map(x=>`<div class="box">${esc(x.name)}: <b>${esc(x.batch)}</b></div>`).join('')||'No products yet.';
-  if(p==='dash')loadDash().catch(fail);
-  if(p==='users'&&isAdmin)loadMembers().catch(fail);
-}
-async function loadMembers(){
-  const s=await getDocs(collection(db,'members'));
-  $('members').innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="box">${esc(m.name)}<br>${esc(m.email)}<button data-id="${esc(d.id)}" data-ok="${m.approved?'':'1'}">${m.approved?'Revoke':'Approve'}</button></div>`}).join('')||'No users yet.';
-}
-$('members').onclick=async e=>{
-  const {id,ok}=e.target.dataset;
-  if(!id)return;
-  try{await setDoc(ref('members',id),{approved:!!ok},{merge:true});await loadMembers()}catch(x){fail(x)}
-};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)};
-$('bd').onclick=()=>document.querySelector('nav').classList.remove('open');
-
-$('saveProd').onclick=$('saveSet').onclick=async()=>{
-  const products=$('products').value.split('\n').map(l=>{const [name,batch='']=l.split('=');return{name:name.trim(),batch:String(num(batch.trim()))}}).filter(p=>p.name);
-  const next={company:$('company').value.trim()||'Kahena Premix Plant',shifts:[$('s0').value.trim()||'A',$('s1').value.trim()||'B'],products};
-  try{
-    await setDoc(ref('data','settings'),next);
-    const i=$('shift').value;set=next;applySettings();$('shift').value=i;update();alert('Saved');
-  }catch(e){fail(e)}
-};
-$('backup').onclick=async()=>{
-  try{
-    const s=await getDocs(collection(db,'entries'));
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify({set,entries:s.docs.map(d=>({id:d.id,data:d.data()}))})],{type:'application/json'}));
-    a.download='kahena-backup.json';a.click();
-  }catch(e){fail(e)}
-};
-$('restore').onchange=async ev=>{
-  try{
-    const b=JSON.parse(await ev.target.files[0].text());
-    if(!b.set||!Array.isArray(b.entries))throw new Error('Wrong file');
-    if(!confirm('Backup will overwrite matching data. Continue?'))return;
-    await setDoc(ref('data','settings'),b.set);
-    for(const e of b.entries)await setDoc(ref('entries',e.id),e.data);
-    alert('Restored');location.reload();
-  }catch(e){fail(e)}
-};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-</body>
-</html>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <!-- SheetJS for Excel Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Firebase Compat SDKs (Auth & Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    body {
+      font-family: "Instrument Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface min-h-[1024px] antialiased transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="app-shell" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Top Header -->
+    <header class="no-print sticky top-0 z-30 bg-gradient-to-r from-light-primary via-brand-deep-green to-light-secondary text-light-on-primary-container shadow-md">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="sidebar-toggle-btn" type="button" aria-label="Toggle navigation menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary-container hover:bg-light-on-primary-container/15 focus-visible:outline-2 focus-visible:outline-light-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-9 h-9 rounded-md bg-light-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            </span>
+            <div class="min-w-0">
+              <h1 id="header-company-name" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary-container truncate">Kahena Premix Plant</h1>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container hidden sm:block">Production Management System</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary-container hover:bg-light-on-primary-container/15 transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button id="account-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary-container hover:bg-light-primary text-light-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+            <span id="header-user-role" data-design-text-token="label-md" class="font-label text-label-md">Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="flex-1 flex relative max-w-[1440px] w-full mx-auto">
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" class="no-print fixed inset-0 z-30 bg-light-inverse-surface/50 hidden lg:hidden"></div>
+
+      <!-- Slide-Out Sidebar -->
+      <aside id="app-sidebar" aria-label="Primary navigation" class="no-print fixed lg:sticky top-16 left-0 z-40 w-64 min-h-[1024px] lg:min-h-[calc(1024px-4rem)] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col justify-between p-gutter-md transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:min-h-[calc(1024px-4rem)]===lg:min-h-[calc(100vh-4rem)]">
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Main Menu">
+          <button type="button" data-nav="dashboard" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </button>
+          <button type="button" data-nav="production-entry" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Production Entry</span>
+          </button>
+          <button type="button" data-nav="monthly-report" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Monthly Report</span>
+          </button>
+          <button type="button" data-nav="yearly-report" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Yearly Report</span>
+          </button>
+          <button type="button" data-nav="products" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Products</span>
+          </button>
+          <button type="button" data-nav="users" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Users</span>
+          </button>
+          <button type="button" data-nav="settings" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </button>
+          <button type="button" data-nav="help" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Help</span>
+          </button>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-sm">
+          <div class="px-gutter-sm">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" id="sidebar-user-name">Tariqul Islam</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="sidebar-user-email">admin@kahenapremix.com</p>
+          </div>
+          <button id="sidebar-login-btn" type="button" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-md">Switch Account / Sign In</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="app-view flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Plant Overview</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Live daily output, shift load/unload balance, and missing entry alerts.</p>
+            </div>
+            <button type="button" onclick="navigateTo(&#39;production-entry&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg shadow-sm hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg">New Production Entry</span>
+            </button>
+          </div>
+
+          <!-- Statistic Cards (Responsive 2-col mobile -> 3-col desktop) -->
+          <div id="dashboard-stats-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Chart + Missing Entries Grid -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Daily Production Chart -->
+            <article class="xl:col-span-2 bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Daily Production Output (bags)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Last 7 operating days across Shift A &amp; Shift B</p>
+                </div>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Dec 2026</span>
+              </header>
+              <div id="daily-chart-container" class="w-full overflow-x-auto pt-gutter-sm">
+                <!-- SVG Chart rendered by JS -->
+              </div>
+            </article>
+
+            <!-- Missing Production Entry List -->
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Missing Entries</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Unlogged shifts this week</p>
+                </div>
+                <span id="missing-count-badge" data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-md">0</span>
+              </header>
+              <div id="missing-entries-list" class="flex flex-col gap-gutter-sm">
+                <!-- Populated by JS -->
+              </div>
+            </article>
+          </div>
+
+          <!-- Product-Wise Production Summary -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Product-Wise Production Summary</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cumulative batches and total bags produced this month</p>
+              </div>
+            </header>
+            <div class="overflow-x-auto rounded border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Product Name</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Batch Size (bags)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Total Batches</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Total Output (bags)</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-product-summary-body" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 2: PRODUCTION ENTRY -->
+        <section id="view-production-entry" class="app-view hidden flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Production Entry</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Log shift batches, raw material load/unload, and share instant shift summaries.</p>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-start">
+            <!-- Entry Form -->
+            <form id="production-entry-form" class="xl:col-span-2 bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Production Date</span>
+                  <input id="entry-date" type="date" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Shift</span>
+                  <select id="entry-shift" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option value="A">Shift A (Day)</option>
+                    <option value="B">Shift B (Night)</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- Dynamic Product Rows -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Product Batches</h3>
+                  <button id="add-product-row-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+                    <span data-design-text-token="label-md">Add Product</span>
+                  </button>
+                </div>
+
+                <div id="product-rows-container" class="flex flex-col gap-gutter-sm">
+                  <!-- Dynamic rows inserted by JS -->
+                </div>
+              </div>
+
+              <!-- Load / Unload -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Load (kg)</span>
+                  <input id="entry-load" type="number" min="0" step="0.5" value="0" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Unload (kg)</span>
+                  <input id="entry-unload" type="number" min="0" step="0.5" value="0" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Notes (English / বাংলা)</span>
+                <textarea id="entry-notes" rows="2" placeholder="Optional shift remarks, maintenance notes, or operator handoff..." class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg shadow-sm hover:bg-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                  <span data-design-text-token="label-lg">Save Production Entry</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Live Production Report Preview -->
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Live Report Preview</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Formatted for instant copy &amp; WhatsApp dispatch</p>
+              </header>
+              <pre id="live-report-preview" class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface whitespace-pre-wrap break-words leading-relaxed"></pre>
+              <footer class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="copy-report-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md">Copy</span>
+                </button>
+                <button id="whatsapp-entry-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-md">WhatsApp Share</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 3: MONTHLY REPORT -->
+        <section id="view-monthly-report" class="app-view hidden flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Monthly Report</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Filter by month or custom date range, review shift logs, and export.</p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="exportReportPDF()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-md">Download PDF</span>
+              </button>
+              <button type="button" onclick="exportReportExcel(&#39;monthly&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+                <span data-design-text-token="label-md">Download Excel</span>
+              </button>
+              <button type="button" onclick="shareReportWhatsApp(&#39;monthly&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-md">WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="no-print bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Select Month</span>
+              <input id="monthly-filter-month" type="month" value="2026-12" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">From Date</span>
+              <input id="monthly-filter-from" type="date" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">To Date</span>
+              <input id="monthly-filter-to" type="date" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+          </div>
+
+          <!-- Monthly Summary Cards -->
+          <div id="monthly-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
+
+          <!-- Shift & Product Breakdown -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <article class="print-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Shift-Wise Summary</h3>
+              <div id="monthly-shift-summary" class="flex flex-col gap-gutter-sm"></div>
+            </article>
+            <article class="print-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Product-Wise Breakdown</h3>
+              <div id="monthly-product-summary" class="flex flex-col gap-gutter-sm"></div>
+            </article>
+          </div>
+
+          <!-- Date-Wise Production Details Table -->
+          <article class="print-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Date-Wise Production Details</h3>
+            <div class="overflow-x-auto rounded border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Date</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Shift</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Products</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Output (bags)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Load / Unload (kg)</th>
+                    <th scope="col" class="no-print px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-entries-body" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: YEARLY REPORT -->
+        <section id="view-yearly-report" class="app-view hidden flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Yearly Report</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Annual production volume, load/unload totals, and month-by-month performance.</p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-gutter-sm">
+              <select id="yearly-filter-year" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+              </select>
+              <button type="button" onclick="exportReportPDF()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-md">PDF</span>
+              </button>
+              <button type="button" onclick="exportReportExcel(&#39;yearly&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+                <span data-design-text-token="label-md">Excel</span>
+              </button>
+              <button type="button" onclick="shareReportWhatsApp(&#39;yearly&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-md">WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="yearly-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
+
+          <article class="print-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Month-by-Month Breakdown</h3>
+            <div class="overflow-x-auto rounded border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Month</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Entries</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Production (bags)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Load (kg)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Unload (kg)</th>
+                  </tr>
+                </thead>
+                <tbody id="yearly-months-body" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 5: PRODUCTS -->
+        <section id="view-products" class="app-view hidden flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Product Management</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved batch amounts automatically populate during Production Entry.</p>
+            </div>
+          </div>
+
+          <form id="add-product-form" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Product Name</span>
+              <input id="new-product-name" type="text" required placeholder="e.g. Broiler Starter Premix" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Standard Batch Amount (bags)</span>
+              <input id="new-product-batch" type="number" min="1" required placeholder="500" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg">Save Product</span>
+            </button>
+          </form>
+
+          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md"></div>
+        </section>
+
+        <!-- VIEW 6: USERS -->
+        <section id="view-users" class="app-view hidden flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">User Management</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Approve new registrations, assign Admin or General User roles, and revoke access.</p>
+          </div>
+
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">User</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Role</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40"></tbody>
+            </table>
+          </article>
+        </section>
+
+        <!-- VIEW 7: SETTINGS -->
+        <section id="view-settings" class="app-view hidden flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Plant Settings</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Configure plant identity, shift labels, and JSON database backups.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <form id="settings-form" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">General &amp; Shifts</h3>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Company Name</span>
+                <input id="setting-company-name" type="text" value="Kahena Premix Plant" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Shift A Name</span>
+                  <input id="setting-shift-a" type="text" value="Shift A (Day)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Shift B Name</span>
+                  <input id="setting-shift-b" type="text" value="Shift B (Night)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary">
+                  <span data-design-text-token="label-lg">Save Settings</span>
+                </button>
+                <button type="button" onclick="navigateTo(&#39;products&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-md">
+                  <span data-design-text-token="label-md">Manage Products</span>
+                </button>
+              </div>
+            </form>
+
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Database Backup &amp; Session</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Export all production entries, products, and settings as JSON, or restore from a previous backup.</p>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button id="backup-download-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-md">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download Database Backup</span>
+                  </button>
+                  <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md cursor-pointer hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                    <span data-design-text-token="label-md">Restore Backup</span>
+                    <input id="backup-restore-input" type="file" accept=".json" class="hidden">
+                  </label>
+                </div>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <button id="settings-logout-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-error text-light-on-error font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                  <span data-design-text-token="label-md">Sign Out</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 8: HELP -->
+        <section id="view-help" class="app-view hidden flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Help &amp; Operations Guide</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Quick reference for shift operators and plant administrators.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1. Logging Production</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Select Date and Shift, choose a Product (batch weight auto-fills), and enter Batch Count. Total output calculates automatically (`Batch Amount × Batch Count`). Add multiple products per shift before saving.</p>
+            </article>
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">2. Roles &amp; Approvals</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">General Users can log production and view reports. Only Admins can edit or delete past entries, manage product batch standards, and approve or revoke user access.</p>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Login / Role Switch Modal -->
+  <div id="login-modal" class="no-print fixed inset-0 z-50 bg-light-inverse-surface/60 hidden items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Sign In</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Kahena Premix Plant Portal</p>
+        </div>
+        <button id="close-login-modal" type="button" aria-label="Close sign in dialog" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="modal-login-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">User ID or Email</span>
+          <input id="login-email" type="text" required value="admin@kahenapremix.com" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</span>
+          <input id="login-password" type="password" required value="••••••••" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+        </label>
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="showToast(&#39;Password reset link sent to your registered email.&#39;)" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Forgot Password?</button>
+          <select id="demo-role-select" aria-label="Demo role selector" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-gutter-xs text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="Admin">Role: Admin</option>
+            <option value="General User">Role: General User</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-gutter-sm min-h-10 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </button>
+      </form>
+
+      <button id="google-signin-btn" type="button" class="w-full py-gutter-sm min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">passkey</span>
+        <span data-design-text-token="label-lg">Continue with Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 right-5 z-50 hidden px-gutter-md py-gutter-sm rounded-md bg-light-inverse-surface text-light-inverse-on-surface shadow-lg font-label text-label-md"></div>
+
+  <script>
+    // Firebase Configuration Placeholder (preserves Firestore & Auth structure)
+    var firebaseConfig = {
+      apiKey: "AIzaSyCRKFsH9R1QM_qkVN27PgbQ99DuCyQrHeY",
+      authDomain: "kahena-premix.firebaseapp.com",
+      projectId: "kahena-premix",
+      storageBucket: "kahena-premix.firebasestorage.app",
+      messagingSenderId: "270505382878",
+      appId: "1:270505382878:web:5dd3fe9003b1e72410c34f"
+    };
+    var db = null;
+    var auth = null;
+    try {
+      if (window.firebase && true) {
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        db = firebase.firestore();
+      }
+    } catch (e) {}
+
+    // Application State
+    var DEFAULT_STATE = {
+      settings: {
+        companyName: "Kahena Premix Plant",
+        shiftAName: "Shift A (Day)",
+        shiftBName: "Shift B (Night)"
+      },
+      currentUser: {
+        name: "Tariqul Islam",
+        email: "admin@kahenapremix.com",
+        role: "Admin",
+        status: "Approved"
+      },
+      products: [
+        { id: "p1", name: "Broiler Starter Premix", batchAmount: 500 },
+        { id: "p2", name: "Broiler Grower Premix", batchAmount: 500 },
+        { id: "p3", name: "Layer Phase-1 Premix", batchAmount: 450 },
+        { id: "p4", name: "Dairy Mineral Mix", batchAmount: 300 },
+        { id: "p5", name: "Aqua Fish Premix", batchAmount: 400 }
+      ],
+      entries: [
+        {
+          id: "e1", date: "2026-12-08", shift: "A", load: 9200, unload: 8800,
+          notes: "Morning batch completed smoothly.",
+          items: [
+            { productId: "p1", name: "Broiler Starter Premix", batchAmount: 500, batchCount: 10, total: 5000 },
+            { productId: "p3", name: "Layer Phase-1 Premix", batchAmount: 450, batchCount: 8, total: 3600 }
+          ]
+        },
+        {
+          id: "e2", date: "2026-12-08", shift: "B", load: 6400, unload: 6150,
+          notes: "Night shift standard run.",
+          items: [
+            { productId: "p2", name: "Broiler Grower Premix", batchAmount: 500, batchCount: 12, total: 6000 }
+          ]
+        },
+        {
+          id: "e3", date: "2026-12-07", shift: "A", load: 8000, unload: 7900,
+          notes: "Delivered to Bogura depot.",
+          items: [
+            { productId: "p4", name: "Dairy Mineral Mix", batchAmount: 300, batchCount: 14, total: 4200 },
+            { productId: "p5", name: "Aqua Fish Premix", batchAmount: 400, batchCount: 9, total: 3600 }
+          ]
+        },
+        {
+          id: "e4", date: "2026-12-06", shift: "A", load: 10500, unload: 10100,
+          notes: "",
+          items: [
+            { productId: "p1", name: "Broiler Starter Premix", batchAmount: 500, batchCount: 14, total: 7000 },
+            { productId: "p2", name: "Broiler Grower Premix", batchAmount: 500, batchCount: 6, total: 3000 }
+          ]
+        },
+        {
+          id: "e5", date: "2026-12-06", shift: "B", load: 5400, unload: 5200,
+          notes: "",
+          items: [
+            { productId: "p3", name: "Layer Phase-1 Premix", batchAmount: 450, batchCount: 12, total: 5400 }
+          ]
+        },
+        {
+          id: "e6", date: "2026-12-05", shift: "A", load: 7600, unload: 7400,
+          notes: "",
+          items: [
+            { productId: "p5", name: "Aqua Fish Premix", batchAmount: 400, batchCount: 18, total: 7200 }
+          ]
+        }
+      ],
+      users: [
+        { id: "u1", name: "Tariqul Islam", email: "admin@kahenapremix.com", role: "Admin", status: "Approved" },
+        { id: "u2", name: "Mahmudul Hasan", email: "mahmud.shift@kahenapremix.com", role: "General User", status: "Approved" },
+        { id: "u3", name: "Nusrat Jahan", email: "nusrat.qc@kahenapremix.com", role: "General User", status: "Pending" },
+        { id: "u4", name: "Kamrul Mia", email: "kamrul.op@kahenapremix.com", role: "General User", status: "Revoked" }
+      ]
+    };
+
+    var appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    try {
+      var saved = localStorage.getItem("kahena_premix_state_v1");
+      if (saved) { appState = JSON.parse(saved); }
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem("kahena_premix_state_v1", JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() { el.classList.add("hidden"); }, 2800);
+    }
+
+    // Navigation & Sidebar
+    var sidebar = document.getElementById("app-sidebar");
+    var backdrop = document.getElementById("sidebar-backdrop");
+    document.getElementById("sidebar-toggle-btn").addEventListener("click", function() {
+      var isOpen = !sidebar.classList.contains("-translate-x-full");
+      if (isOpen) {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      } else {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      }
+    });
+    backdrop.addEventListener("click", function() {
+      sidebar.classList.add("-translate-x-full");
+      backdrop.classList.add("hidden");
+    });
+
+    function navigateTo(viewId) {
+      document.querySelectorAll(".app-view").forEach(function(v) { v.classList.add("hidden"); });
+      var target = document.getElementById("view-" + viewId);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-item").forEach(function(btn) {
+        var active = btn.getAttribute("data-nav") === viewId;
+        if (active) {
+          btn.className = "nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change bg-light-primary-container text-light-on-primary-container";
+        } else {
+          btn.className = "nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-left transition-colors duration-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container";
+        }
+      });
+
+      if (window.innerWidth < 1024) {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+      renderAll();
+    }
+
+    document.querySelectorAll(".nav-item").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        navigateTo(btn.getAttribute("data-nav"));
+      });
+    });
+
+    // Dark Mode Toggle
+    document.getElementById("theme-toggle-btn").addEventListener("click", function() {
+      var html = document.documentElement;
+      var icon = document.getElementById("theme-icon");
+      if (html.classList.contains("dark")) {
+        html.classList.remove("dark");
+        html.classList.add("light");
+        icon.textContent = "dark_mode";
+      } else {
+        html.classList.remove("light");
+        html.classList.add("dark");
+        icon.textContent = "light_mode";
+      }
+    });
+
+    // Dashboard Rendering
+    function renderDashboard() {
+      var todayStr = "2026-12-08";
+      var monthPrefix = "2026-12";
+      var todayProd = 0, monthProd = 0, totalLoad = 0, totalUnload = 0, totalProd = 0;
+      var prodMap = {};
+
+      appState.entries.forEach(function(e) {
+        var entrySum = e.items.reduce(function(acc, it) { return acc + Number(it.total || 0); }, 0);
+        totalProd += entrySum;
+        totalLoad += Number(e.load || 0);
+        totalUnload += Number(e.unload || 0);
+        if (e.date === todayStr) todayProd += entrySum;
+        if (e.date.indexOf(monthPrefix) === 0) monthProd += entrySum;
+
+        e.items.forEach(function(it) {
+          if (!prodMap[it.name]) prodMap[it.name] = { batchAmount: it.batchAmount, batches: 0, total: 0 };
+          prodMap[it.name].batches += Number(it.batchCount || 0);
+          prodMap[it.name].total += Number(it.total || 0);
+        });
+      });
+
+      var stats = [
+        { label: "Today's Production", val: fmtNum(todayProd) + " bags", sub: "08 Dec 2026", icon: "today" },
+        { label: "Monthly Production", val: fmtNum(monthProd) + " bags", sub: "December 2026", icon: "calendar_month" },
+        { label: "Total Load", val: fmtNum(totalLoad) + " kg", sub: "Raw material in", icon: "local_shipping" },
+        { label: "Total Unload", val: fmtNum(totalUnload) + " kg", sub: "Finished dispatch", icon: "inventory" },
+        { label: "Total Production", val: fmtNum(totalProd) + " bags", sub: "All recorded shifts", icon: "precision_manufacturing" }
+      ];
+
+      document.getElementById("dashboard-stats-grid").innerHTML = stats.map(function(s) {
+        return '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">' +
+          '<header class="flex items-center justify-between gap-gutter-xs">' +
+            '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + s.label + '</span>' +
+            '<span class="w-8 h-8 rounded-md bg-light-secondary-container/50 text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">' + s.icon + '</span></span>' +
+          '</header>' +
+          '<div class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">' + s.val + '</div>' +
+          '<p class="font-body text-body-md text-light-secondary dark:text-dark-secondary">' + s.sub + '</p>' +
+        '</article>';
+      }).join("");
+
+      // Daily Chart (SVG)
+      var days = ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"];
+      var dayTotals = days.map(function(d) {
+        var sum = 0;
+        appState.entries.forEach(function(e) {
+          if (e.date === d) sum += e.items.reduce(function(a, b) { return a + b.total; }, 0);
+        });
+        return { date: d.slice(5), total: sum };
+      });
+      var maxVal = Math.max.apply(null, dayTotals.map(function(x) { return x.total; }).concat([15000]));
+      var barsHtml = dayTotals.map(function(d, idx) {
+        var h = Math.max(8, Math.round((d.total / maxVal) * 140));
+        var x = 24 + idx * 90;
+        var y = 160 - h;
+        return '<g>' +
+          '<rect x="' + x + '" y="' + y + '" width="48" height="' + h + '" rx="6" fill="#17A673"></rect>' +
+          '<text x="' + (x + 24) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="11" fill="currentColor">' + fmtNum(d.total) + '</text>' +
+          '<text x="' + (x + 24) + '" y="180" text-anchor="middle" font-size="12" fill="currentColor">' + d.date + '</text>' +
+        '</g>';
+      }).join("");
+      document.getElementById("daily-chart-container").innerHTML =
+        '<svg viewBox="0 0 580 195" class="w-full min-w-[460px] h-52 text-light-on-surface-variant dark:text-dark-on-surface-variant">' + barsHtml + '</svg>';
+
+      // Missing entries check (last 4 days x 2 shifts)
+      var missing = [];
+      ["2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05"].forEach(function(d) {
+        ["A", "B"].forEach(function(sh) {
+          var exists = appState.entries.some(function(e) { return e.date === d && e.shift === sh; });
+          if (!exists) missing.push({ date: d, shift: sh });
+        });
+      });
+      document.getElementById("missing-count-badge").textContent = missing.length;
+      document.getElementById("missing-entries-list").innerHTML = missing.length === 0
+        ? '<p class="font-body text-body-md text-light-secondary dark:text-dark-secondary">All recent shifts are logged.</p>'
+        : missing.map(function(m) {
+            return '<button type="button" onclick="prefillEntry(\'' + m.date + '\',\'' + m.shift + '\')" class="w-full text-left p-gutter-md rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:border-light-secondary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">' +
+              '<div>' +
+                '<div class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + m.date + ' — Shift ' + m.shift + '</div>' +
+                '<div class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to log production</div>' +
+              '</div>' +
+              '<span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_forward</span>' +
+            '</button>';
+          }).join("");
+
+      // Product Summary Table
+      var rows = Object.keys(prodMap).map(function(name) {
+        var p = prodMap[name];
+        return '<tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container/60">' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">' + name + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">' + fmtNum(p.batchAmount) + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">' + fmtNum(p.batches) + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right font-semibold tabular-nums text-light-primary dark:text-dark-primary">' + fmtNum(p.total) + '</td>' +
+        '</tr>';
+      }).join("");
+      document.getElementById("dashboard-product-summary-body").innerHTML = rows;
+    }
+
+    function prefillEntry(date, shift) {
+      document.getElementById("entry-date").value = date;
+      document.getElementById("entry-shift").value = shift;
+      navigateTo("production-entry");
+      updateLivePreview();
+    }
+
+    // Production Entry Logic
+    var entryRows = [{ productId: "p1", batchAmount: 500, batchCount: 5 }];
+    function renderProductRows() {
+      var container = document.getElementById("product-rows-container");
+      container.innerHTML = entryRows.map(function(row, idx) {
+        var options = appState.products.map(function(p) {
+          return '<option value="' + p.id + '"' + (p.id === row.productId ? ' selected' : '') + '>' + p.name + '</option>';
+        }).join("");
+        var total = Number(row.batchAmount || 0) * Number(row.batchCount || 0);
+        return '<div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-end p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40">' +
+          '<label class="sm:col-span-5 flex flex-col gap-gutter-xs">' +
+            '<span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Product</span>' +
+            '<select data-row-idx="' + idx + '" class="row-product-select rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-sm py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">' + options + '</select>' +
+          '</label>' +
+          '<label class="sm:col-span-2 flex flex-col gap-gutter-xs">' +
+            '<span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Batch (bags)</span>' +
+            '<input data-row-idx="' + idx + '" type="number" min="1" value="' + row.batchAmount + '" class="row-batch-amount rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-sm py-gutter-sm text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface">' +
+          '</label>' +
+          '<label class="sm:col-span-2 flex flex-col gap-gutter-xs">' +
+            '<span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Count</span>' +
+            '<input data-row-idx="' + idx + '" type="number" min="1" value="' + row.batchCount + '" class="row-batch-count rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-sm py-gutter-sm text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface">' +
+          '</label>' +
+          '<div class="sm:col-span-2 flex flex-col gap-gutter-xs">' +
+            '<span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total</span>' +
+            '<div class="font-mono text-mono-md font-semibold text-light-primary dark:text-dark-primary py-gutter-sm tabular-nums">' + fmtNum(total) + ' bags</div>' +
+          '</div>' +
+          '<div class="sm:col-span-1 flex justify-end">' +
+            (entryRows.length > 1 ? '<button type="button" onclick="removeProductRow(' + idx + ')" aria-label="Remove product" class="w-9 h-9 rounded-full text-light-error hover:bg-light-error-container/40 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>' : '') +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      container.querySelectorAll(".row-product-select").forEach(function(sel) {
+        sel.addEventListener("change", function() {
+          var i = Number(sel.getAttribute("data-row-idx"));
+          var prod = appState.products.find(function(p) { return p.id === sel.value; });
+          entryRows[i].productId = sel.value;
+          if (prod) entryRows[i].batchAmount = prod.batchAmount;
+          renderProductRows();
+          updateLivePreview();
+        });
+      });
+      container.querySelectorAll(".row-batch-amount").forEach(function(inp) {
+        inp.addEventListener("input", function() {
+          var i = Number(inp.getAttribute("data-row-idx"));
+          entryRows[i].batchAmount = Number(inp.value || 0);
+          renderProductRows();
+          updateLivePreview();
+        });
+      });
+      container.querySelectorAll(".row-batch-count").forEach(function(inp) {
+        inp.addEventListener("input", function() {
+          var i = Number(inp.getAttribute("data-row-idx"));
+          entryRows[i].batchCount = Number(inp.value || 0);
+          renderProductRows();
+          updateLivePreview();
+        });
+      });
+    }
+
+    function removeProductRow(idx) {
+      entryRows.splice(idx, 1);
+      renderProductRows();
+      updateLivePreview();
+    }
+
+    document.getElementById("add-product-row-btn").addEventListener("click", function() {
+      var p = appState.products[0] || { id: "p1", batchAmount: 500 };
+      entryRows.push({ productId: p.id, batchAmount: p.batchAmount, batchCount: 1 });
+      renderProductRows();
+      updateLivePreview();
+    });
+
+    function buildEntryReportText() {
+      var date = document.getElementById("entry-date").value || "2026-12-08";
+      var shiftCode = document.getElementById("entry-shift").value;
+      var shiftLabel = shiftCode === "A" ? appState.settings.shiftAName : appState.settings.shiftBName;
+      var load = Number(document.getElementById("entry-load").value || 0);
+      var unload = Number(document.getElementById("entry-unload").value || 0);
+      var notes = document.getElementById("entry-notes").value.trim();
+
+      var grandTotal = 0;
+      var lines = entryRows.map(function(r, idx) {
+        var prod = appState.products.find(function(p) { return p.id === r.productId; });
+        var name = prod ? prod.name : "Product";
+        var tot = Number(r.batchAmount || 0) * Number(r.batchCount || 0);
+        grandTotal += tot;
+        return (idx + 1) + ". " + name + ": " + r.batchCount + " x " + r.batchAmount + " bags = " + fmtNum(tot) + " bags";
+      });
+
+      var txt = "*" + appState.settings.companyName + "*\n" +
+        "Date: " + date + " | " + shiftLabel + "\n" +
+        "--------------------------\n" +
+        lines.join("\n") + "\n" +
+        "--------------------------\n" +
+        "Total Production: " + fmtNum(grandTotal) + " bags\n" +
+        "Load: " + fmtNum(load) + " kg | Unload: " + fmtNum(unload) + " kg";
+      if (notes) txt += "\nNotes: " + notes;
+      return txt;
+    }
+
+    function updateLivePreview() {
+      document.getElementById("live-report-preview").textContent = buildEntryReportText();
+    }
+
+    ["entry-date", "entry-shift", "entry-load", "entry-unload", "entry-notes"].forEach(function(id) {
+      document.getElementById(id).addEventListener("input", updateLivePreview);
+    });
+
+    document.getElementById("production-entry-form").addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      var date = document.getElementById("entry-date").value;
+      var shift = document.getElementById("entry-shift").value;
+      var load = Number(document.getElementById("entry-load").value || 0);
+      var unload = Number(document.getElementById("entry-unload").value || 0);
+      var notes = document.getElementById("entry-notes").value.trim();
+      var items = entryRows.map(function(r) {
+        var prod = appState.products.find(function(p) { return p.id === r.productId; });
+        return {
+          productId: r.productId,
+          name: prod ? prod.name : "Product",
+          batchAmount: Number(r.batchAmount || 0),
+          batchCount: Number(r.batchCount || 0),
+          total: Number(r.batchAmount || 0) * Number(r.batchCount || 0)
+        };
+      });
+      appState.entries.unshift({ id: "e" + Date.now(), date: date, shift: shift, load: load, unload: unload, notes: notes, items: items });
+      persistState();
+      showToast("Production entry saved.");
+      navigateTo("dashboard");
+    });
+
+    document.getElementById("copy-report-btn").addEventListener("click", function() {
+      var text = buildEntryReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() { showToast("Report copied to clipboard."); });
+      } else {
+        showToast("Report ready to copy.");
+      }
+    });
+
+    document.getElementById("whatsapp-entry-btn").addEventListener("click", function() {
+      var url = "https://wa.me/?text=" + encodeURIComponent(buildEntryReportText());
+      window.open(url, "_blank", "noopener");
+    });
+
+    // Monthly & Yearly Reports
+    function getFilteredMonthlyEntries() {
+      var m = document.getElementById("monthly-filter-month").value;
+      var from = document.getElementById("monthly-filter-from").value;
+      var to = document.getElementById("monthly-filter-to").value;
+      return appState.entries.filter(function(e) {
+        if (from && e.date < from) return false;
+        if (to && e.date > to) return false;
+        if (!from && !to && m && e.date.indexOf(m) !== 0) return false;
+        return true;
+      });
+    }
+
+    function renderMonthlyReport() {
+      var list = getFilteredMonthlyEntries();
+      var totalOut = 0, totalLoad = 0, totalUnload = 0, shiftA = 0, shiftB = 0;
+      var prodAgg = {};
+      list.forEach(function(e) {
+        var sum = e.items.reduce(function(a, b) { return a + b.total; }, 0);
+        totalOut += sum;
+        totalLoad += Number(e.load || 0);
+        totalUnload += Number(e.unload || 0);
+        if (e.shift === "A") shiftA += sum; else shiftB += sum;
+        e.items.forEach(function(it) {
+          prodAgg[it.name] = (prodAgg[it.name] || 0) + it.total;
+        });
+      });
+
+      document.getElementById("monthly-summary-cards").innerHTML = [
+        { k: "Total Production", v: fmtNum(totalOut) + " bags" },
+        { k: "Total Load", v: fmtNum(totalLoad) + " kg" },
+        { k: "Total Unload", v: fmtNum(totalUnload) + " kg" },
+        { k: "Shift Entries", v: list.length }
+      ].map(function(c) {
+        return '<div class="print-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md shadow-sm">' +
+          '<div class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + c.k + '</div>' +
+          '<div class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-gutter-xs">' + c.v + '</div>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("monthly-shift-summary").innerHTML =
+        '<div class="flex justify-between py-gutter-xs border-b border-light-outline-variant/40"><span>' + appState.settings.shiftAName + '</span><span class="font-mono tabular-nums font-semibold">' + fmtNum(shiftA) + ' bags</span></div>' +
+        '<div class="flex justify-between py-gutter-xs"><span>' + appState.settings.shiftBName + '</span><span class="font-mono tabular-nums font-semibold">' + fmtNum(shiftB) + ' bags</span></div>';
+
+      document.getElementById("monthly-product-summary").innerHTML = Object.keys(prodAgg).map(function(n) {
+        return '<div class="flex justify-between py-gutter-xs border-b border-light-outline-variant/40"><span>' + n + '</span><span class="font-mono tabular-nums font-semibold">' + fmtNum(prodAgg[n]) + ' bags</span></div>';
+      }).join("") || '<p class="text-body-md text-light-on-surface-variant">No data for selected range.</p>';
+
+      var isAdmin = appState.currentUser.role === "Admin";
+      document.getElementById("monthly-entries-body").innerHTML = list.map(function(e) {
+        var sum = e.items.reduce(function(a, b) { return a + b.total; }, 0);
+        var prods = e.items.map(function(it) { return it.name + " (" + it.batchCount + ")"; }).join(", ");
+        return '<tr>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md">' + e.date + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md">Shift ' + e.shift + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md">' + prods + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums font-semibold">' + fmtNum(sum) + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">' + fmtNum(e.load) + ' / ' + fmtNum(e.unload) + '</td>' +
+          '<td class="no-print px-gutter-md py-gutter-sm text-right">' +
+            (isAdmin
+              ? '<button type="button" onclick="deleteEntry(\'' + e.id + '\')" aria-label="Delete entry" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-error hover:bg-light-error-container/40"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>'
+              : '<span class="font-label text-label-md text-light-on-surface-variant">View only</span>') +
+          '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function deleteEntry(id) {
+      appState.entries = appState.entries.filter(function(e) { return e.id !== id; });
+      persistState();
+      showToast("Entry deleted.");
+      renderAll();
+    }
+
+    ["monthly-filter-month", "monthly-filter-from", "monthly-filter-to"].forEach(function(id) {
+      document.getElementById(id).addEventListener("change", renderMonthlyReport);
+    });
+
+    function renderYearlyReport() {
+      var yr = document.getElementById("yearly-filter-year").value;
+      var yrEntries = appState.entries.filter(function(e) { return e.date.indexOf(yr) === 0; });
+      var yProd = 0, yLoad = 0, yUnload = 0;
+      var monthMap = {};
+      yrEntries.forEach(function(e) {
+        var sum = e.items.reduce(function(a, b) { return a + b.total; }, 0);
+        yProd += sum; yLoad += Number(e.load || 0); yUnload += Number(e.unload || 0);
+        var ym = e.date.slice(0, 7);
+        if (!monthMap[ym]) monthMap[ym] = { count: 0, prod: 0, load: 0, unload: 0 };
+        monthMap[ym].count += 1;
+        monthMap[ym].prod += sum;
+        monthMap[ym].load += Number(e.load || 0);
+        monthMap[ym].unload += Number(e.unload || 0);
+      });
+
+      document.getElementById("yearly-summary-cards").innerHTML = [
+        { k: "Annual Production", v: fmtNum(yProd) + " bags" },
+        { k: "Annual Load", v: fmtNum(yLoad) + " kg" },
+        { k: "Annual Unload", v: fmtNum(yUnload) + " kg" },
+        { k: "Total Shifts Logged", v: yrEntries.length }
+      ].map(function(c) {
+        return '<div class="print-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md shadow-sm">' +
+          '<div class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + c.k + '</div>' +
+          '<div class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-gutter-xs">' + c.v + '</div>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("yearly-months-body").innerHTML = Object.keys(monthMap).sort().map(function(m) {
+        var r = monthMap[m];
+        return '<tr>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md">' + m + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">' + r.count + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums font-semibold">' + fmtNum(r.prod) + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">' + fmtNum(r.load) + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">' + fmtNum(r.unload) + '</td>' +
+        '</tr>';
+      }).join("") || '<tr><td colspan="5" class="px-gutter-md py-gutter-md text-center text-body-md text-light-on-surface-variant">No entries for ' + yr + '</td></tr>';
+    }
+    document.getElementById("yearly-filter-year").addEventListener("change", renderYearlyReport);
+
+    // Exports
+    function exportReportPDF() { window.print(); }
+    function exportReportExcel(scope) {
+      if (typeof XLSX === "undefined") { showToast("Excel library loading..."); return; }
+      var rows = (scope === "monthly" ? getFilteredMonthlyEntries() : appState.entries).map(function(e) {
+        var sum = e.items.reduce(function(a, b) { return a + b.total; }, 0);
+        return { Date: e.date, Shift: e.shift, Output_bags: sum, Load_kg: e.load, Unload_kg: e.unload, Notes: e.notes };
+      });
+      var ws = XLSX.utils.json_to_sheet(rows);
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Production");
+      XLSX.writeFile(wb, "Kahena_Premix_" + scope + "_Report.xlsx");
+      showToast("Excel file downloaded.");
+    }
+    function shareReportWhatsApp(scope) {
+      var list = scope === "monthly" ? getFilteredMonthlyEntries() : appState.entries;
+      var sum = list.reduce(function(acc, e) { return acc + e.items.reduce(function(a, b) { return a + b.total; }, 0); }, 0);
+      var msg = "*" + appState.settings.companyName + " (" + scope.toUpperCase() + " Report)*\nEntries: " + list.length + "\nTotal Output: " + fmtNum(sum) + " bags";
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+
+    // Products Management
+    function renderProducts() {
+      var isAdmin = appState.currentUser.role === "Admin";
+      document.getElementById("add-product-form").classList.toggle("hidden", !isAdmin);
+      document.getElementById("products-grid").innerHTML = appState.products.map(function(p) {
+        return '<article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md shadow-sm flex items-center justify-between gap-gutter-sm">' +
+          '<div>' +
+            '<h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + p.name + '</h3>' +
+            '<p class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">' + fmtNum(p.batchAmount) + ' bags / batch</p>' +
+          '</div>' +
+          (isAdmin ? '<button type="button" onclick="deleteProduct(\'' + p.id + '\')" aria-label="Remove product" class="w-9 h-9 rounded-full text-light-error hover:bg-light-error-container/40 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>' : '') +
+        '</article>';
+      }).join("");
+    }
+    function deleteProduct(id) {
+      appState.products = appState.products.filter(function(p) { return p.id !== id; });
+      persistState();
+      renderAll();
+      showToast("Product removed.");
+    }
+    document.getElementById("add-product-form").addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      var name = document.getElementById("new-product-name").value.trim();
+      var batch = Number(document.getElementById("new-product-batch").value || 0);
+      if (!name || batch <= 0) return;
+      appState.products.push({ id: "p" + Date.now(), name: name, batchAmount: batch });
+      document.getElementById("new-product-name").value = "";
+      document.getElementById("new-product-batch").value = "";
+      persistState();
+      renderAll();
+      showToast("Product added.");
+    });
+
+    // Users Management
+    function renderUsers() {
+      var isAdmin = appState.currentUser.role === "Admin";
+      document.getElementById("users-table-body").innerHTML = appState.users.map(function(u) {
+        var badgeCls = u.status === "Approved"
+          ? "bg-light-secondary-container text-light-on-secondary-container"
+          : (u.status === "Pending" ? "bg-light-warning-container text-light-on-warning-container" : "bg-light-error-container text-light-on-error-container");
+        return '<tr>' +
+          '<td class="px-gutter-md py-gutter-sm"><div class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + u.name + '</div><div class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + u.email + '</div></td>' +
+          '<td class="px-gutter-md py-gutter-sm font-label text-label-md">' + u.role + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md ' + badgeCls + '">' + u.status + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm text-right">' +
+            (isAdmin
+              ? '<div class="inline-flex gap-gutter-xs">' +
+                  (u.status !== "Approved" ? '<button type="button" onclick="setUserStatus(\'' + u.id + '\',\'Approved\')" class="px-gutter-sm py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Approve</button>' : '') +
+                  (u.status !== "Revoked" ? '<button type="button" onclick="setUserStatus(\'' + u.id + '\',\'Revoked\')" class="px-gutter-sm py-gutter-xs rounded border border-light-error text-light-error font-label text-label-md">Revoke</button>' : '') +
+                '</div>'
+              : '<span class="font-label text-label-md text-light-on-surface-variant">Admin only</span>') +
+          '</td>' +
+        '</tr>';
+      }).join("");
+    }
+    function setUserStatus(uid, status) {
+      var u = appState.users.find(function(x) { return x.id === uid; });
+      if (u) { u.status = status; persistState(); renderUsers(); showToast("User status updated to " + status + "."); }
+    }
+
+    // Settings & Backup
+    document.getElementById("settings-form").addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      appState.settings.companyName = document.getElementById("setting-company-name").value.trim() || "Kahena Premix Plant";
+      appState.settings.shiftAName = document.getElementById("setting-shift-a").value.trim() || "Shift A (Day)";
+      appState.settings.shiftBName = document.getElementById("setting-shift-b").value.trim() || "Shift B (Night)";
+      persistState();
+      renderAll();
+      showToast("Settings saved.");
+    });
+
+    document.getElementById("backup-download-btn").addEventListener("click", function() {
+      var blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "kahena-premix-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Database backup downloaded.");
+    });
+
+    document.getElementById("backup-restore-input").addEventListener("change", function(ev) {
+      var file = ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          appState = JSON.parse(e.target.result);
+          persistState();
+          renderAll();
+          showToast("Database restored successfully.");
+        } catch (err) {
+          showToast("Invalid backup JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Login Modal
+    var loginModal = document.getElementById("login-modal");
+    function openLoginModal() { loginModal.classList.remove("hidden"); loginModal.classList.add("flex"); }
+    function closeLoginModal() { loginModal.classList.add("hidden"); loginModal.classList.remove("flex"); }
+    document.getElementById("account-btn").addEventListener("click", openLoginModal);
+    document.getElementById("sidebar-login-btn").addEventListener("click", openLoginModal);
+    document.getElementById("settings-logout-btn").addEventListener("click", function() { auth.signOut(); });
+    document.getElementById("close-login-modal").addEventListener("click", closeLoginModal);
+
+    document.getElementById("modal-login-form").addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      var em = document.getElementById("login-email").value.trim();
+      if (em.indexOf("@") < 0) em += "@kahena.local";
+      auth.signInWithEmailAndPassword(em, document.getElementById("login-password").value).catch(function(e) { showToast("Login failed: " + (e.code || e.message)); });
+    });
+
+    document.getElementById("google-signin-btn").addEventListener("click", function() {
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e) { showToast("Login failed: " + (e.code || e.message)); });
+    });
+
+    function renderAll() {
+      document.getElementById("header-company-name").textContent = appState.settings.companyName;
+      document.getElementById("header-user-role").textContent = appState.currentUser.role;
+      document.getElementById("sidebar-user-name").textContent = appState.currentUser.name;
+      document.getElementById("sidebar-user-email").textContent = appState.currentUser.email;
+      document.getElementById("setting-company-name").value = appState.settings.companyName;
+      document.getElementById("setting-shift-a").value = appState.settings.shiftAName;
+      document.getElementById("setting-shift-b").value = appState.settings.shiftBName;
+
+      var shiftSel = document.getElementById("entry-shift");
+      shiftSel.options[0].textContent = appState.settings.shiftAName;
+      shiftSel.options[1].textContent = appState.settings.shiftBName;
+
+      renderDashboard();
+      renderProductRows();
+      updateLivePreview();
+      renderMonthlyReport();
+      renderYearlyReport();
+      renderProducts();
+      renderUsers();
+    }
+
+    // Initialize default date & render
+    document.getElementById("entry-date").value = "2026-12-08";
+    renderAll();
+  </script>
+
+
+<script>
+(function(){
+var cfgShifts=["A","B"],uid=null,admin=false,ready=false,snap={set:"",ent:{},mem:{}};
+appState={settings:{companyName:"Kahena Premix Plant",shiftAName:"Shift A",shiftBName:"Shift B"},currentUser:{name:"",email:"",role:"General User",status:"Approved"},products:[],entries:[],users:[]};
+var $=function(id){return document.getElementById(id)};
+$("login-email").type="text";$("login-email").placeholder="User ID or email";
+var d=$("demo-role-select");if(d){var w=d.closest("div,label");if(w)w.style.display="none"}
+$("close-login-modal").style.display="none";
+var eid=function(e){return e.date+"_"+(e.shift==="B"?1:0)};
+var pid=function(n){var p=appState.products.find(function(x){return x.name===n});return p?p.id:"x"+n};
+var toEntry=function(id,x){return{id:id,date:x.date,shift:x.shift===1?"B":"A",load:+x.load||0,unload:+x.unload||0,notes:x.note||"",by:x.by||"",items:(x.rows||[]).map(function(r){return{productId:pid(r.name),name:r.name,batchAmount:+r.batch||0,batchCount:+r.count||0,total:(+r.batch||0)*(+r.count||0)}})}};
+var fromEntry=function(e){return{date:e.date,shift:e.shift==="B"?1:0,rows:e.items.map(function(i){return{name:i.name,batch:String(i.batchAmount),count:String(i.batchCount)}}),load:String(e.load),unload:String(e.unload),note:e.notes||"",by:e.by||auth.currentUser.email}};
+var setDoc=function(){return{company:appState.settings.companyName,shifts:[appState.settings.shiftAName,appState.settings.shiftBName],products:appState.products.map(function(p){return{name:p.name,batch:String(p.batchAmount)}})}};
+var fail=function(e){showToast("Failed: "+(e.code||e.message))};
+window.persistState=function(){
+  if(!ready)return;
+  var seen={};appState.entries=appState.entries.filter(function(e){var k=eid(e);if(seen[k])return false;seen[k]=1;e.id=k;return true});
+  if(admin){
+    var sj=JSON.stringify(setDoc());
+    if(sj!==snap.set){snap.set=sj;db.doc("data/settings").set(setDoc()).catch(fail)}
+    appState.users.forEach(function(u){if(snap.mem[u.id]!==u.status){snap.mem[u.id]=u.status;db.doc("members/"+u.id).set({approved:u.status==="Approved",status:u.status},{merge:true}).catch(fail)}});
+  }
+  var cur={};
+  appState.entries.forEach(function(e){var o=fromEntry(e);e.by=o.by;cur[e.id]=1;var j=JSON.stringify(o);if(snap.ent[e.id]!==j){snap.ent[e.id]=j;db.doc("entries/"+e.id).set(o).catch(fail)}});
+  Object.keys(snap.ent).forEach(function(k){if(!cur[k]){delete snap.ent[k];if(admin)db.doc("entries/"+k).delete().catch(fail)}});
+};
+auth.onAuthStateChanged(function(u){
+  ready=false;
+  if(!u){openLoginModal();return}
+  (async function(){
+    try{
+      uid=u.uid;
+      admin=await db.doc("admin/check").get().then(function(){return true},function(e){if(e.code==="permission-denied")return false;throw e});
+      if(!admin){
+        var m=await db.doc("members/"+uid).get();
+        if(!m.exists)await db.doc("members/"+uid).set({name:u.displayName||"",email:u.email,approved:false,status:"Pending"});
+        if(!(m.exists&&m.data().approved)){alert("Waiting for admin approval: "+u.email);auth.signOut();return}
+      }
+      var s=await db.doc("data/settings").get();
+      var st=s.exists?s.data():{};
+      appState.settings={companyName:st.company||"Kahena Premix Plant",shiftAName:(st.shifts||[])[0]||"Shift A",shiftBName:(st.shifts||[])[1]||"Shift B"};
+      appState.products=(st.products||[]).map(function(p,i){return{id:"p"+i,name:p.name,batchAmount:+p.batch||0}});
+      var es=await db.collection("entries").get();
+      appState.entries=[];snap.ent={};
+      es.forEach(function(x){var e=toEntry(x.id,x.data());appState.entries.push(e);snap.ent[e.id]=JSON.stringify(fromEntry(e))});
+      appState.entries.sort(function(a,b){return a.id<b.id?1:-1});
+      appState.users=[];snap.mem={};
+      if(admin){var ms=await db.collection("members").get();ms.forEach(function(x){var v=x.data();var stt=v.status||(v.approved?"Approved":"Pending");appState.users.push({id:x.id,name:v.name||v.email,email:v.email,role:"General User",status:stt});snap.mem[x.id]=stt})}
+      snap.set=JSON.stringify(setDoc());
+      appState.currentUser={name:u.displayName||u.email,email:u.email,role:admin?"Admin":"General User",status:"Approved"};
+      ready=true;closeLoginModal();renderAll();
+    }catch(e){fail(e)}
+  })();
+});
+})();
+</script>
+</body></html>
