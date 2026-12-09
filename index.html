@@ -257,8 +257,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="pt-gutter-md border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-sm">
           <div class="px-gutter-sm">
-            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" id="sidebar-user-name">Tariqul Islam</p>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="sidebar-user-email">admin@kahenapremix.com</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" id="sidebar-user-name">Not signed in</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="sidebar-user-email"></p>
           </div>
           <button id="sidebar-login-btn" type="button" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
@@ -297,7 +297,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Daily Production Output (bags)</h3>
                   <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Last 7 operating days across Shift A &amp; Shift B</p>
                 </div>
-                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Dec 2026</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Last 6 days</span>
               </header>
               <div id="daily-chart-container" class="w-full overflow-x-auto pt-gutter-sm">
                 <!-- SVG Chart rendered by JS -->
@@ -457,7 +457,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="no-print bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Select Month</span>
-              <input id="monthly-filter-month" type="month" value="2026-12" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <input id="monthly-filter-month" type="month" value="" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
             </label>
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">From Date</span>
@@ -514,8 +514,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="no-print flex flex-wrap items-center gap-gutter-sm">
               <select id="yearly-filter-year" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
-                <option value="2026">2026</option>
-                <option value="2025">2025</option>
               </select>
               <button type="button" onclick="exportReportPDF()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
@@ -700,11 +698,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <form id="modal-login-form" class="flex flex-col gap-gutter-md">
         <label class="flex flex-col gap-gutter-xs">
           <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">User ID or Email</span>
-          <input id="login-email" type="text" required value="admin@kahenapremix.com" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+          <input id="login-email" type="text" required value="" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</span>
-          <input id="login-password" type="password" required value="••••••••" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+          <input id="login-password" type="password" required value="" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
         </label>
         <div class="flex items-center justify-between">
           <button type="button" onclick="showToast(&#39;Password reset link sent to your registered email.&#39;)" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Forgot Password?</button>
@@ -756,71 +754,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         shiftBName: "Shift B (Night)"
       },
       currentUser: {
-        name: "Tariqul Islam",
-        email: "admin@kahenapremix.com",
+        name: "",
+        email: "",
         role: "Admin",
         status: "Approved"
       },
-      products: [
-        { id: "p1", name: "Broiler Starter Premix", batchAmount: 500 },
-        { id: "p2", name: "Broiler Grower Premix", batchAmount: 500 },
-        { id: "p3", name: "Layer Phase-1 Premix", batchAmount: 450 },
-        { id: "p4", name: "Dairy Mineral Mix", batchAmount: 300 },
-        { id: "p5", name: "Aqua Fish Premix", batchAmount: 400 }
-      ],
-      entries: [
-        {
-          id: "e1", date: "2026-12-08", shift: "A", load: 9200, unload: 8800,
-          notes: "Morning batch completed smoothly.",
-          items: [
-            { productId: "p1", name: "Broiler Starter Premix", batchAmount: 500, batchCount: 10, total: 5000 },
-            { productId: "p3", name: "Layer Phase-1 Premix", batchAmount: 450, batchCount: 8, total: 3600 }
-          ]
-        },
-        {
-          id: "e2", date: "2026-12-08", shift: "B", load: 6400, unload: 6150,
-          notes: "Night shift standard run.",
-          items: [
-            { productId: "p2", name: "Broiler Grower Premix", batchAmount: 500, batchCount: 12, total: 6000 }
-          ]
-        },
-        {
-          id: "e3", date: "2026-12-07", shift: "A", load: 8000, unload: 7900,
-          notes: "Delivered to Bogura depot.",
-          items: [
-            { productId: "p4", name: "Dairy Mineral Mix", batchAmount: 300, batchCount: 14, total: 4200 },
-            { productId: "p5", name: "Aqua Fish Premix", batchAmount: 400, batchCount: 9, total: 3600 }
-          ]
-        },
-        {
-          id: "e4", date: "2026-12-06", shift: "A", load: 10500, unload: 10100,
-          notes: "",
-          items: [
-            { productId: "p1", name: "Broiler Starter Premix", batchAmount: 500, batchCount: 14, total: 7000 },
-            { productId: "p2", name: "Broiler Grower Premix", batchAmount: 500, batchCount: 6, total: 3000 }
-          ]
-        },
-        {
-          id: "e5", date: "2026-12-06", shift: "B", load: 5400, unload: 5200,
-          notes: "",
-          items: [
-            { productId: "p3", name: "Layer Phase-1 Premix", batchAmount: 450, batchCount: 12, total: 5400 }
-          ]
-        },
-        {
-          id: "e6", date: "2026-12-05", shift: "A", load: 7600, unload: 7400,
-          notes: "",
-          items: [
-            { productId: "p5", name: "Aqua Fish Premix", batchAmount: 400, batchCount: 18, total: 7200 }
-          ]
-        }
-      ],
-      users: [
-        { id: "u1", name: "Tariqul Islam", email: "admin@kahenapremix.com", role: "Admin", status: "Approved" },
-        { id: "u2", name: "Mahmudul Hasan", email: "mahmud.shift@kahenapremix.com", role: "General User", status: "Approved" },
-        { id: "u3", name: "Nusrat Jahan", email: "nusrat.qc@kahenapremix.com", role: "General User", status: "Pending" },
-        { id: "u4", name: "Kamrul Mia", email: "kamrul.op@kahenapremix.com", role: "General User", status: "Revoked" }
-      ]
+      products: [],
+      entries: [],
+      users: []
     };
 
     var appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -908,9 +849,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
 
     // Dashboard Rendering
+    function isoDaysAgo(n) { var d = new Date(); d.setDate(d.getDate() - n); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
     function renderDashboard() {
-      var todayStr = "2026-12-08";
-      var monthPrefix = "2026-12";
+      var todayStr = isoDaysAgo(0);
+      var monthPrefix = todayStr.slice(0, 7);
+      var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
       var todayProd = 0, monthProd = 0, totalLoad = 0, totalUnload = 0, totalProd = 0;
       var prodMap = {};
 
@@ -930,8 +873,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       var stats = [
-        { label: "Today's Production", val: fmtNum(todayProd) + " bags", sub: "08 Dec 2026", icon: "today" },
-        { label: "Monthly Production", val: fmtNum(monthProd) + " bags", sub: "December 2026", icon: "calendar_month" },
+        { label: "Today's Production", val: fmtNum(todayProd) + " bags", sub: todayStr.slice(8) + " " + monthNames[+todayStr.slice(5, 7) - 1].slice(0, 3) + " " + todayStr.slice(0, 4), icon: "today" },
+        { label: "Monthly Production", val: fmtNum(monthProd) + " bags", sub: monthNames[+monthPrefix.slice(5) - 1] + " " + monthPrefix.slice(0, 4), icon: "calendar_month" },
         { label: "Total Load", val: fmtNum(totalLoad) + " kg", sub: "Raw material in", icon: "local_shipping" },
         { label: "Total Unload", val: fmtNum(totalUnload) + " kg", sub: "Finished dispatch", icon: "inventory" },
         { label: "Total Production", val: fmtNum(totalProd) + " bags", sub: "All recorded shifts", icon: "precision_manufacturing" }
@@ -949,7 +892,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }).join("");
 
       // Daily Chart (SVG)
-      var days = ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"];
+      var days = [5, 4, 3, 2, 1, 0].map(isoDaysAgo);
       var dayTotals = days.map(function(d) {
         var sum = 0;
         appState.entries.forEach(function(e) {
@@ -957,7 +900,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
         return { date: d.slice(5), total: sum };
       });
-      var maxVal = Math.max.apply(null, dayTotals.map(function(x) { return x.total; }).concat([15000]));
+      var maxVal = Math.max.apply(null, dayTotals.map(function(x) { return x.total; }).concat([700]));
       var barsHtml = dayTotals.map(function(d, idx) {
         var h = Math.max(8, Math.round((d.total / maxVal) * 140));
         var x = 24 + idx * 90;
@@ -973,7 +916,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Missing entries check (last 4 days x 2 shifts)
       var missing = [];
-      ["2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05"].forEach(function(d) {
+      [0, 1, 2, 3].map(isoDaysAgo).forEach(function(d) {
         ["A", "B"].forEach(function(sh) {
           var exists = appState.entries.some(function(e) { return e.date === d && e.shift === sh; });
           if (!exists) missing.push({ date: d, shift: sh });
@@ -1013,7 +956,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // Production Entry Logic
-    var entryRows = [{ productId: "p1", batchAmount: 500, batchCount: 5 }];
+    var entryRows = [{ productId: "", batchAmount: "", batchCount: "" }];
+    function resetEntryRows() { var p = appState.products[0]; entryRows = [{ productId: p ? p.id : "", batchAmount: p ? p.batchAmount : "", batchCount: "" }]; }
     function renderProductRows() {
       var container = document.getElementById("product-rows-container");
       container.innerHTML = entryRows.map(function(row, idx) {
@@ -1079,14 +1023,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     document.getElementById("add-product-row-btn").addEventListener("click", function() {
-      var p = appState.products[0] || { id: "p1", batchAmount: 500 };
+      var p = appState.products[0] || { id: "", batchAmount: "" };
       entryRows.push({ productId: p.id, batchAmount: p.batchAmount, batchCount: 1 });
       renderProductRows();
       updateLivePreview();
     });
 
     function buildEntryReportText() {
-      var date = document.getElementById("entry-date").value || "2026-12-08";
+      var date = document.getElementById("entry-date").value || isoDaysAgo(0);
       var shiftCode = document.getElementById("entry-shift").value;
       var shiftLabel = shiftCode === "A" ? appState.settings.shiftAName : appState.settings.shiftBName;
       var load = Number(document.getElementById("entry-load").value || 0);
@@ -1141,6 +1085,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       appState.entries.unshift({ id: "e" + Date.now(), date: date, shift: shift, load: load, unload: unload, notes: notes, items: items });
       persistState();
       showToast("Production entry saved.");
+      resetEntryRows(); renderProductRows(); document.getElementById("entry-load").value = 0; document.getElementById("entry-unload").value = 0; document.getElementById("entry-notes").value = "";
       navigateTo("dashboard");
     });
 
@@ -1440,7 +1385,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // Initialize default date & render
-    document.getElementById("entry-date").value = "2026-12-08";
+    document.getElementById("entry-date").value = isoDaysAgo(0);
+    document.getElementById("monthly-filter-month").value = isoDaysAgo(0).slice(0, 7);
+    var ySel = document.getElementById("yearly-filter-year"), yNow = new Date().getFullYear();
+    ySel.innerHTML = [0, 1, 2].map(function(k) { return '<option value="' + (yNow - k) + '">' + (yNow - k) + '</option>'; }).join("");
     renderAll();
   </script>
 
@@ -1495,7 +1443,7 @@ auth.onAuthStateChanged(function(u){
       if(admin){var ms=await db.collection("members").get();ms.forEach(function(x){var v=x.data();var stt=v.status||(v.approved?"Approved":"Pending");appState.users.push({id:x.id,name:v.name||v.email,email:v.email,role:"General User",status:stt});snap.mem[x.id]=stt})}
       snap.set=JSON.stringify(setDoc());
       appState.currentUser={name:u.displayName||u.email,email:u.email,role:admin?"Admin":"General User",status:"Approved"};
-      ready=true;closeLoginModal();renderAll();
+      ready=true;resetEntryRows();closeLoginModal();renderAll();
     }catch(e){fail(e)}
   })();
 });
