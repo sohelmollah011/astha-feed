@@ -4,42 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kahena Premix Plant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f2f5f2;--card:#fff;--ink:#16231b;--line:#bcc8c0;--g:#1f6b45}
-@media(prefers-color-scheme:dark){:root{--bg:#111713;--card:#1b241e;--ink:#e7eee9;--line:#3b4a41}}
+:root{--bg:#f7faf6;--card:#fff;--ink:#191c1a;--sub:#3f4943;--line:#bfc9c2;--g:#0b5d43;--g2:#17a673;--dk:#00442f;--soft:#e7f3ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101412;--card:#1d201e;--ink:#e0e3df;--sub:#bfc9c2;--line:#3f4943;--g:#14a572;--g2:#60dda5;--dk:#0b5d43;--soft:#193027}}
+:root[data-theme=dark]{--bg:#101412;--card:#1d201e;--ink:#e0e3df;--sub:#bfc9c2;--line:#3f4943;--g:#14a572;--g2:#60dda5;--dk:#0b5d43;--soft:#193027}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cards b{display:block;font-size:22px;color:var(--g)}.bar{height:10px;background:var(--g);border-radius:5px}
-@media print{header,nav,#monthly>:not(#report),#report button{display:none!important}:root{--bg:#fff;--card:#fff;--ink:#000}}
-header{background:var(--g);color:#fff;padding:14px;font-size:20px;font-weight:700}
-section{padding:12px}
-input,select,textarea,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:6px}
-button{background:var(--g);color:#fff;border:0}
-.row{display:flex;gap:6px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}
+body{margin:0 auto;max-width:560px;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.45 "Instrument Sans","Noto Sans Bengali",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Outlined";font-weight:400;font-size:22px;line-height:1;vertical-align:middle;display:inline-block;width:1em;overflow:hidden;white-space:nowrap}
+h1,h2,h3{font-family:"Wix Madefor Display","Instrument Sans",sans-serif;margin:0}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:0 12px;height:60px;background:linear-gradient(90deg,var(--dk),#0b5d43 55%,#006c49);color:#fff;box-shadow:0 3px 12px #0004}
+header h1{font-size:17px}header small{display:block;opacity:.85;font-size:11px}
+header .logo{width:36px;height:36px;border-radius:10px;background:#ffffff26;display:grid;place-items:center}
+header button{width:40px;min-height:40px;margin:0;padding:0;border-radius:50%;background:transparent;box-shadow:none}
+header #title{flex:1;min-width:0}
+#role{background:#ffffff26;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600}
+#banner{background:linear-gradient(135deg,var(--dk),#0b5d43 55%,#006c49);color:#fff;padding:32px 24px;border-radius:0 0 24px 24px;box-shadow:0 4px 14px #0004}
+#banner h1{font-size:28px;margin-top:10px}#banner p{margin:4px 0 0;opacity:.9}
+#banner .logo{width:48px;height:48px;border-radius:12px;background:#ffffff26;display:grid;place-items:center}
+section{padding:14px}
+#login{margin:20px 14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+#login h2{font-size:22px}#login p{color:var(--sub)}
+.f{position:relative;margin-top:12px}.f .ms{position:absolute;left:12px;top:12px;color:var(--sub)}.f input{padding-left:42px}.f .eye{position:absolute;right:4px;top:4px;left:auto;width:40px;min-height:40px;background:none;color:var(--sub);box-shadow:none;padding:0}
+.or{text-align:center;color:var(--sub);margin:14px 0 4px}
+input,select,textarea,button{font:inherit;width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:8px}
+input:focus,select:focus,textarea:focus{outline:2px solid #17a67355;border-color:var(--g)}
+button{background:linear-gradient(120deg,#0b5d43,#17a673);color:#fff;border:0;font-weight:600;cursor:pointer;box-shadow:0 2px 6px #0003}
+button.ghost,#forgot,#in{background:var(--card);color:var(--g);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;box-shadow:0 2px 8px #0001}
 pre{white-space:pre-wrap;font:inherit;margin:0}
-nav{position:fixed;top:0;bottom:0;left:0;width:230px;padding:16px;background:var(--card);box-shadow:2px 0 12px #0006;z-index:2;transform:translateX(-110%);transition:.2s}nav.open{transform:none}
-header button{width:44px;margin:0 8px 0 0;background:transparent}
+h3{margin:18px 0 6px;font-size:16px;border-left:4px solid var(--g2);padding-left:8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cards .box{margin:0;border-top:4px solid var(--g2);color:var(--sub)}
+.cards b{display:block;font-size:24px;font-family:"Wix Madefor Display",sans-serif;color:var(--g)}
+.cards .box:first-child{grid-column:1/-1;color:#ffffffd9;border:0;background:linear-gradient(120deg,#0b5d43,#17a673)}.cards .box:first-child b{color:#fff;font-size:34px}
+.bar{height:10px;background:linear-gradient(90deg,var(--g),var(--g2));border-radius:6px;margin:2px 0 8px}
+nav{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:82vw;padding:16px 12px;background:var(--card);z-index:20;transform:translateX(-110%);transition:transform .22s cubic-bezier(.2,0,0,1);overflow-y:auto;border-radius:0 24px 24px 0;box-shadow:4px 0 20px #0006}
+nav.open{transform:none}nav+#bd{display:none;position:fixed;inset:0;background:#0007;z-index:15}nav.open+#bd{display:block}
+nav strong{display:flex;align-items:center;gap:8px;font:700 18px "Wix Madefor Display",sans-serif;color:var(--g);padding:6px 8px 14px}
+nav button{display:flex;align-items:center;gap:12px;margin:2px 0;background:none;color:var(--ink);box-shadow:none;border-radius:14px;text-align:left}
+nav button.on{background:var(--soft);color:var(--g)}
 [hidden]{display:none!important}
-/* theme */
-:root{--g:#0f7a55}
-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;background:linear-gradient(120deg,#0b5d43,#17a673);box-shadow:0 3px 12px #0004}
-.box{border-radius:16px;padding:12px;box-shadow:0 3px 10px #0001}
-input,select,textarea{border-radius:12px}
-button{border-radius:12px;font-weight:600;background:linear-gradient(120deg,#0b6b4b,#128a61)}
-h3{margin:18px 0 6px;border-left:4px solid var(--g);padding-left:8px}
-.cards .box{border-top:4px solid var(--g)}
-.cards .box:first-child{grid-column:1/-1;color:#fff;background:linear-gradient(120deg,#0b5d43,#128a61)}
-.cards .box:first-child b{color:#fff;font-size:32px}
-nav{overflow-y:auto;border-radius:0 20px 20px 0}
-nav button{text-align:left;background:transparent;color:var(--ink)}
-nav button.on{background:var(--g);color:#fff}
-nav strong{display:block;font-size:18px;color:var(--g);margin-bottom:10px}
+@media print{header,nav,#bd,#banner,#monthly>:not(#report),#report button{display:none!important}body{background:#fff;color:#000}.box{box-shadow:none}}
 </style>
 </head>
 <body>
-<header><button id="menu" aria-label="Menu">☰</button><span id="title">Kahena Premix Plant</span></header>
-<section id="login"><p id="msg">Loading… please stay online.</p><div id="pw" hidden><input id="user" placeholder="User ID or email" autocomplete="username"><input id="pass" type="password" placeholder="Password"><button id="signin">Sign in</button><button id="forgot">Forgot password?</button></div><button id="in" hidden>Sign in with Google</button><div id="wait" hidden><button onclick="location.reload()">Check again</button><button id="out3">Log out</button></div></section>
+<div id="banner"><div class="logo"><span class="ms">factory</span></div><h1>Kahena Premix Plant</h1><p>Production Management System</p></div>
+<header id="hdr" hidden><button id="menu" aria-label="Menu"><span class="ms">menu</span></button><div class="logo"><span class="ms">factory</span></div><div id="title">Kahena Premix Plant</div><span id="role"></span><button id="theme" aria-label="Theme"><span class="ms">dark_mode</span></button></header>
+<section id="login"><h2>Welcome Back</h2><p>Sign in with your approved plant account.</p><p id="msg">Loading… please stay online.</p><div id="pw" hidden><div class="f"><span class="ms">person</span><input id="user" placeholder="User ID or email" autocomplete="username"></div><div class="f"><span class="ms">lock</span><input id="pass" type="password" placeholder="Password" autocomplete="current-password"><button type="button" class="eye" id="eye"><span class="ms">visibility</span></button></div><button id="signin">Sign in</button><button id="forgot">Forgot password?</button><div class="or">or</div></div><button id="in" hidden>Sign in with Google</button><div id="wait" hidden><button onclick="location.reload()">Check again</button><button id="out3">Log out</button></div></section>
 <main id="app" hidden>
 <section id="dash" hidden></section>
 <section id="home" hidden>
@@ -73,7 +85,7 @@ nav strong{display:block;font-size:18px;color:var(--g);margin-bottom:10px}
 <button id="out2">Log out</button>
 <p style="text-align:center">Powered by Sohel Mollah</p>
 </section>
-<nav><strong>🌾 Kahena Premix</strong><button data-p="dash">🏠 Dashboard</button><button data-p="home">📝 Production entry</button><button data-p="monthly">📅 Monthly report</button><button data-p="yearly">📊 Yearly report</button><button data-p="products_page">📦 Products</button><button data-p="users">👥 Users</button><button data-p="settings">⚙️ Settings</button><button data-p="help">❓ Help</button></nav>
+<nav><strong><span class="ms">factory</span>Kahena Premix</strong><button data-p="dash"><span class="ms">dashboard</span>Dashboard</button><button data-p="home"><span class="ms">edit_note</span>Production entry</button><button data-p="monthly"><span class="ms">calendar_month</span>Monthly report</button><button data-p="yearly"><span class="ms">bar_chart</span>Yearly report</button><button data-p="products_page"><span class="ms">inventory_2</span>Products</button><button data-p="users"><span class="ms">group</span>Users</button><button data-p="settings"><span class="ms">settings</span>Settings</button><button data-p="help"><span class="ms">help</span>Help</button></nav><div id="bd"></div>
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -100,6 +112,9 @@ const fail=e=>alert('Failed: '+(e.code||e.message));
 const email=()=>{const v=$('user').value.trim();return v.includes('@')?v:v+'@kahena.local'};
 $('signin').onclick=()=>signInWithEmailAndPassword(auth,email(),$('pass').value).catch(fail);
 $('forgot').onclick=()=>sendPasswordResetEmail(auth,email()).then(()=>alert('If the account exists, a reset email was sent.'),fail);
+const root=document.documentElement;try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+$('theme').onclick=()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+$('eye').onclick=()=>{const p=$('pass');p.type=p.type==='password'?'text':'password'};
 $('menu').onclick=()=>document.querySelector('nav').classList.toggle('open');
 $('in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 $('out3').onclick=$('out2').onclick=()=>signOut(auth).then(()=>location.reload());
@@ -112,13 +127,13 @@ onAuthStateChanged(auth,async u=>{
     if(!isAdmin){
       const m=await getDoc(ref('members',uid));
       if(!m.exists())await setDoc(ref('members',uid),{name:u.displayName||'',email:u.email,approved:false});
-      if(!m.data()?.approved){$('login').hidden=false;$('wait').hidden=false;$('msg').textContent='Waiting for approval: '+u.email;return}
+      if(!m.data()?.approved){$('login').hidden=false;$('banner').hidden=false;$('wait').hidden=false;$('msg').textContent='Waiting for approval: '+u.email;return}
     }
     $('adminOnly').hidden=$('padmin').hidden=!isAdmin;
     document.querySelector('[data-p=users]').hidden=!isAdmin;
     const s=await getDoc(ref('data','settings'));
     if(s.exists())set=s.data();
-    $('app').hidden=false;applySettings();
+    $('app').hidden=false;$('hdr').hidden=$('banner').hidden=false;$('banner').hidden=true;$('role').textContent=isAdmin?'Admin':'User';applySettings();
     const n=new Date(),today=new Date(n-n.getTimezoneOffset()*60000).toISOString().slice(0,10);
     $('date').value=today;$('month').value=today.slice(0,7);setRange();
     await openEntry();show('dash');
@@ -251,7 +266,8 @@ $('members').onclick=async e=>{
   if(!id)return;
   try{await setDoc(ref('members',id),{approved:!!ok},{merge:true});await loadMembers()}catch(x){fail(x)}
 };
-document.querySelector('nav').onclick=e=>{if(e.target.dataset.p)show(e.target.dataset.p)};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)};
+$('bd').onclick=()=>document.querySelector('nav').classList.remove('open');
 
 $('saveProd').onclick=$('saveSet').onclick=async()=>{
   const products=$('products').value.split('\n').map(l=>{const [name,batch='']=l.split('=');return{name:name.trim(),batch:String(num(batch.trim()))}}).filter(p=>p.name);
