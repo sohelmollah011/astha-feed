@@ -8,63 +8,76 @@
 :root{color-scheme:light dark;--bg:#f2f5f2;--card:#fff;--ink:#16231b;--line:#bcc8c0;--g:#1f6b45}
 @media(prefers-color-scheme:dark){:root{--bg:#111713;--card:#1b241e;--ink:#e7eee9;--line:#3b4a41}}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;padding-bottom:80px}
-header{background:var(--g);color:#fff;padding:14px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:12px}
-#menuToggle{width:44px;min-width:44px;margin:0;padding:6px;font-size:23px;background:transparent;border:1px solid rgba(255,255,255,.45)}
-#title{flex:1}
+body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cards b{display:block;font-size:22px;color:var(--g)}.bar{height:10px;background:var(--g);border-radius:5px}
+@media print{header,nav,#monthly>:not(#report),#report button{display:none!important}:root{--bg:#fff;--card:#fff;--ink:#000}}
+header{background:var(--g);color:#fff;padding:14px;font-size:20px;font-weight:700}
 section{padding:12px}
 input,select,textarea,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:6px}
 button{background:var(--g);color:#fff;border:0}
 .row{display:flex;gap:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}
 pre{white-space:pre-wrap;font:inherit;margin:0}
-nav{position:fixed;z-index:20;top:0;bottom:0;left:0;width:250px;max-width:82vw;display:flex;flex-direction:column;gap:8px;padding:76px 12px 12px;background:var(--card);box-shadow:4px 0 18px #0002;transform:translateX(-110%);transition:transform .22s ease}
-nav.open{transform:translateX(0)}
-nav button{text-align:left;padding:12px 14px}
-#drawerShade{position:fixed;inset:0;background:#0007;z-index:19}
-#drawerShade[hidden]{display:none!important}
+nav{position:fixed;top:0;bottom:0;left:0;width:230px;padding:16px;background:var(--card);box-shadow:2px 0 12px #0006;z-index:2;transform:translateX(-110%);transition:.2s}nav.open{transform:none}
+header button{width:44px;margin:0 8px 0 0;background:transparent}
 [hidden]{display:none!important}
+/* theme */
+:root{--g:#0f7a55}
+header{position:sticky;top:0;z-index:1;display:flex;align-items:center;background:linear-gradient(120deg,#0b5d43,#17a673);box-shadow:0 3px 12px #0004}
+.box{border-radius:16px;padding:12px;box-shadow:0 3px 10px #0001}
+input,select,textarea{border-radius:12px}
+button{border-radius:12px;font-weight:600;background:linear-gradient(120deg,#0b6b4b,#128a61)}
+h3{margin:18px 0 6px;border-left:4px solid var(--g);padding-left:8px}
+.cards .box{border-top:4px solid var(--g)}
+.cards .box:first-child{grid-column:1/-1;color:#fff;background:linear-gradient(120deg,#0b5d43,#128a61)}
+.cards .box:first-child b{color:#fff;font-size:32px}
+nav{overflow-y:auto;border-radius:0 20px 20px 0}
+nav button{text-align:left;background:transparent;color:var(--ink)}
+nav button.on{background:var(--g);color:#fff}
+nav strong{display:block;font-size:18px;color:var(--g);margin-bottom:10px}
 </style>
 </head>
 <body>
-<header><button id="menuToggle" aria-label="Open menu">☰</button><span id="title">Kahena Premix Plant</span></header>
-<section id="login"><p id="msg">Loading… Please keep the internet connected.</p><button id="in" hidden>Sign in with Google</button><div id="wait" hidden><button onclick="location.reload()">Try Again</button><button id="out3">Log Out</button></div></section>
-<div id="drawerShade" hidden></div>
+<header><button id="menu" aria-label="Menu">☰</button><span id="title">Kahena Premix Plant</span></header>
+<section id="login"><p id="msg">Loading… please stay online.</p><div id="pw" hidden><input id="user" placeholder="User ID or email" autocomplete="username"><input id="pass" type="password" placeholder="Password"><button id="signin">Sign in</button><button id="forgot">Forgot password?</button></div><button id="in" hidden>Sign in with Google</button><div id="wait" hidden><button onclick="location.reload()">Check again</button><button id="out3">Log out</button></div></section>
 <main id="app" hidden>
-<section id="home">
+<section id="dash" hidden></section>
+<section id="home" hidden>
 <div class="row"><input type="date" id="date"><select id="shift"></select></div>
 <datalist id="list"></datalist>
 <div id="rows"></div>
-<button id="add">+ Add Product</button>
+<button id="add">+ Add product</button>
 <div class="row"><input id="load" inputmode="decimal" placeholder="Load (kg)"><input id="unload" inputmode="decimal" placeholder="Unload (kg)"></div>
 <textarea id="note" placeholder="Notes"></textarea>
 <div class="box"><pre id="out"></pre></div>
 <div class="row"><button id="save">Save</button><button id="copy">Copy</button><button id="wa">WhatsApp</button></div>
 </section>
 <section id="monthly" hidden>
-<input type="month" id="month">
-<div class="row"><button id="byDay">By Day</button><button id="byProduct">By Product</button></div>
+<label>Month<input type="month" id="month"></label><div class="row"><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label></div>
+<div class="row"><button id="pdf">PDF</button><button id="excel">Excel</button><button id="share">WhatsApp</button></div>
 <div id="report"></div>
 </section>
+<section id="products_page" hidden><h3>Products</h3><div id="padmin"><label>Products (one per line: name = batch amount)<textarea id="products" rows="10" placeholder="Product A = 50"></textarea></label>
+<button id="saveProd">Save products</button></div><div id="plist"></div></section>
+<section id="users" hidden><h3>User approval</h3><div id="members"></div></section>
+<section id="help" hidden><h3>Help</h3><div class="box">1. Add products in Products.<br>2. Choose date and shift in Production entry.<br>3. Add products and batch count, then Save.<br>4. Download reports as PDF or Excel.</div><p style="text-align:center">Powered by Sohel Mollah</p></section>
 <section id="settings" hidden>
 <div id="adminOnly" hidden>
-<h3>User Approval</h3><div id="members"></div>
-<label>Company Name<input id="company"></label>
+<label>Company name<input id="company"></label>
 <label>Shift 1<input id="s0"></label>
 <label>Shift 2<input id="s1"></label>
-<label>Products (one per line: name = batch amount)<textarea id="products" rows="10" placeholder="Product A = 50"></textarea></label>
-<button id="saveSet">Settings Save</button>
-<button id="backup">Download Backup</button>
+<button id="saveSet">Save settings</button>
+<button id="backup">Download backup</button>
 <label>Restore<input type="file" id="restore" accept=".json"></label>
 </div>
-<button id="out2">Log Out</button>
+<button id="out2">Log out</button>
 <p style="text-align:center">Powered by Sohel Mollah</p>
 </section>
-<nav id="drawer"><button data-p="home">Home</button><button data-p="monthly">Monthly Report</button><button data-p="settings">Settings</button></nav>
+<nav><strong>🌾 Kahena Premix</strong><button data-p="dash">🏠 Dashboard</button><button data-p="home">📝 Production entry</button><button data-p="monthly">📅 Monthly report</button><button data-p="yearly">📊 Yearly report</button><button data-p="products_page">📦 Products</button><button data-p="users">👥 Users</button><button data-p="settings">⚙️ Settings</button><button data-p="help">❓ Help</button></nav>
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const app=initializeApp({
 apiKey:"AIzaSyCRKFsH9R1QM_qkVN27PgbQ99DuCyQrHeY",
@@ -82,12 +95,16 @@ const dmy=d=>d.split('-').reverse().join('/');
 let uid,set={company:'Kahena Premix Plant',shifts:['A','B'],products:[]},ready=false,dirty=false,seq=0,last='';
 const ref=(...p)=>doc(db,...p);
 let isAdmin=false;
-const fail=e=>alert('Action failed: '+(e.code||e.message));
+const fail=e=>alert('Failed: '+(e.code||e.message));
 
+const email=()=>{const v=$('user').value.trim();return v.includes('@')?v:v+'@kahena.local'};
+$('signin').onclick=()=>signInWithEmailAndPassword(auth,email(),$('pass').value).catch(fail);
+$('forgot').onclick=()=>sendPasswordResetEmail(auth,email()).then(()=>alert('If the account exists, a reset email was sent.'),fail);
+$('menu').onclick=()=>document.querySelector('nav').classList.toggle('open');
 $('in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 $('out3').onclick=$('out2').onclick=()=>signOut(auth).then(()=>location.reload());
 onAuthStateChanged(auth,async u=>{
-  $('login').hidden=!!u;$('app').hidden=true;$('in').hidden=!!u;$('msg').textContent='';
+  $('login').hidden=!!u;$('app').hidden=true;$('in').hidden=$('pw').hidden=!!u;$('msg').textContent='';
   if(!u)return;
   uid=u.uid;
   try{
@@ -97,13 +114,14 @@ onAuthStateChanged(auth,async u=>{
       if(!m.exists())await setDoc(ref('members',uid),{name:u.displayName||'',email:u.email,approved:false});
       if(!m.data()?.approved){$('login').hidden=false;$('wait').hidden=false;$('msg').textContent='Waiting for approval: '+u.email;return}
     }
-    $('adminOnly').hidden=!isAdmin;
+    $('adminOnly').hidden=$('padmin').hidden=!isAdmin;
+    document.querySelector('[data-p=users]').hidden=!isAdmin;
     const s=await getDoc(ref('data','settings'));
     if(s.exists())set=s.data();
     $('app').hidden=false;applySettings();
     const n=new Date(),today=new Date(n-n.getTimezoneOffset()*60000).toISOString().slice(0,10);
-    $('date').value=today;$('month').value=today.slice(0,7);
-    await openEntry();
+    $('date').value=today;$('month').value=today.slice(0,7);setRange();
+    await openEntry();show('dash');
   }catch(e){fail(e)}
 });
 
@@ -117,8 +135,8 @@ function applySettings(){
 
 function addRow(r={name:'',batch:'',count:''}){
   const d=document.createElement('div');d.className='box';
-  d.innerHTML=`<div class="row"><input class="n" list="list" placeholder="Select Product"><button style="width:48px" aria-label="Delete">✕</button></div>
-  <div class="row"><input class="b" inputmode="decimal" placeholder="Batch Amount">×<input class="c" inputmode="decimal" placeholder="Batch Count">=<input class="t" readonly aria-label="Product total"></div>`;
+  d.innerHTML=`<div class="row"><input class="n" list="list" placeholder="Select product"><button style="width:48px" aria-label="Remove">✕</button></div>
+  <div class="row"><input class="b" inputmode="decimal" placeholder="Batch amount">×<input class="c" inputmode="decimal" placeholder="Batch count">=<input class="t" readonly aria-label="Total"></div>`;
   const q=c=>d.querySelector(c);
   q('.n').value=r.name;q('.b').value=r.batch;q('.c').value=r.count;
   q('.n').oninput=()=>{const p=set.products.find(p=>p.name===q('.n').value);if(p)q('.b').value=p.batch;update()};
@@ -132,7 +150,7 @@ const total=rows=>round(rows.reduce((a,r)=>a+(r.name?num(r.batch)*num(r.count):0
 function update(){
   [...$('rows').children].forEach(d=>d.querySelector('.t').value=round(num(d.querySelector('.b').value)*num(d.querySelector('.c').value)));
   const rows=readRows();
-  $('out').textContent=[set.company,'Date: '+dmy($('date').value),'Shift: '+set.shifts[$('shift').value],...lines(rows),'Total: '+total(rows)+' batches','Load: '+($('load').value||0)+' kg','Unload: '+($('unload').value||0)+' kg',...($('note').value?['Notes: '+$('note').value]:[])].join('\n');
+  $('out').textContent=[set.company,'Date: '+dmy($('date').value),'Shift: '+set.shifts[$('shift').value],...lines(rows),'Total: '+total(rows)+'','Load: '+($('load').value||0)+' kg','Unload: '+($('unload').value||0)+' kg',...($('note').value?['Notes: '+$('note').value]:[])].join('\n');
 }
 $('home').addEventListener('input',e=>{if(!['date','shift'].includes(e.target.id)){dirty=true;update()}});
 $('add').onclick=()=>{addRow();update()};
@@ -155,77 +173,92 @@ function change(){
 $('date').onchange=$('shift').onchange=change;
 
 $('save').onclick=async()=>{
-  if(!ready||!$('date').value)return alert('The entry has not finished loading.');
+  if(!ready||!$('date').value)return alert('Entry is not loaded yet.');
   try{
-    await setDoc(ref('entries',last),{date:$('date').value,shift:Number($('shift').value),rows:readRows().filter(r=>r.name),load:$('load').value,unload:$('unload').value,note:$('note').value});
-    dirty=false;alert('Saved successfully.');
+    await setDoc(ref('entries',last),{date:$('date').value,shift:Number($('shift').value),rows:readRows().filter(r=>r.name),load:$('load').value,unload:$('unload').value,note:$('note').value,by:auth.currentUser.email});
+    dirty=false;alert('Saved');
   }catch(e){fail(e)}
 };
-$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>alert('Copied successfully.'),fail);
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>alert('Copied'),fail);
 $('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('out').textContent));
 
-let view='day',entries=[];
+let entries=[],range='';
+function setRange(){const m=$('month').value,[y,n]=m.split('-');$('from').value=m+'-01';$('to').value=m+'-'+new Date(y,n,0).getDate()}
+const fetchRange=async(a,b)=>(await getDocs(query(collection(db,'entries'),where('date','>=',a),where('date','<=',b)))).docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.id.localeCompare(y.id));
+const sum=(l,f)=>round(l.reduce((a,e)=>a+f(e),0));
+const stats=l=>[['Production',sum(l,e=>total(e.rows))],['Load (kg)',sum(l,e=>num(e.load))],['Unload (kg)',sum(l,e=>num(e.unload))],...set.shifts.map((s,i)=>['Shift '+s,sum(l.filter(e=>e.shift===i),e=>total(e.rows))])];
+const products=l=>{const t={};l.forEach(e=>e.rows.forEach(r=>t[r.name]=round((t[r.name]||0)+num(r.batch)*num(r.count))));return Object.entries(t).sort((a,b)=>b[1]-a[1])};
+const cards=l=>'<div class="cards">'+stats(l).map(([k,v])=>`<div class="box">${esc(k)}<b>${v}</b></div>`).join('')+'</div>';
+const plist=l=>'<h3>Product-wise production</h3>'+products(l).map(([n,v])=>`<div class="box">${esc(n)}: <b>${v}</b></div>`).join('');
+async function loadDash(){
+  const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),m=today.slice(0,7);
+  const l=await fetchRange(m+'-01',m+'-31');
+  const days={};l.forEach(e=>days[e.date]=round((days[e.date]||0)+total(e.rows)));
+  const max=Math.max(1,...Object.values(days)),missing=[];
+  for(let d=1;d<=Number(today.slice(8));d++){const date=m+'-'+String(d).padStart(2,'0');set.shifts.forEach((s,i)=>{if(!l.some(e=>e.id===date+'_'+i))missing.push(dmy(date)+' '+s)})}
+  $('dash').innerHTML='<h3>Today</h3>'+cards(l.filter(e=>e.date===today))+'<h3>This month</h3>'+cards(l)+'<h3>Daily production</h3>'+Object.entries(days).map(([d,v])=>`<div>${dmy(d)}: ${v}<div class="bar" style="width:${v/max*100}%"></div></div>`).join('')+plist(l)+`<h3>Missing entries</h3><div class="box">${esc(missing.join(', ')||'None')}</div>`;
+}
 async function loadMonth(){
-  const m=$('month').value;$('report').textContent='Loading…';
-  try{
-    const s=await getDocs(query(collection(db,'entries'),where('date','>=',m+'-01'),where('date','<=',m+'-31')));
-    if(m!==$('month').value)return;
-    entries=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id));
-    showReport();
-  }catch(e){$('report').textContent='';fail(e)}
+  const key=$('from').value+'|'+$('to').value;range=key;entries=[];$('report').textContent='Loading…';
+  try{const l=await fetchRange(...key.split('|'));if(range!==key)return;entries=l;showReport()}catch(e){$('report').textContent='';fail(e)}
 }
+const title=()=>`${set.company}: ${dmy($('from').value)} - ${dmy($('to').value)}`;
 function showReport(){
-  if(!entries.length){$('report').textContent='No records found for this month.';return}
-  const sum=k=>round(entries.reduce((a,e)=>a+num(e[k]),0));
-  const production=round(entries.reduce((a,e)=>a+total(e.rows),0));
-  const head=`<div class="box"><b>Total Load: ${sum('load')} kg<br>Total Unload: ${sum('unload')} kg<br>Total Production: ${production} batches</b></div>`;
-  if(view==='product'){
-    const t={};
-    entries.forEach(e=>e.rows.forEach(r=>t[r.name]=round((t[r.name]||0)+num(r.batch)*num(r.count))));
-    $('report').innerHTML=head+Object.entries(t).map(([n,v])=>`<div class="box">${esc(n)} : <b>${v}</b> batches</div>`).join('');
-    return;
-  }
-  $('report').innerHTML=head+entries.map(e=>`<div class="box"><b>${dmy(e.date)}, Shift ${esc(set.shifts[e.shift])}</b><pre>${esc([...lines(e.rows),'Total: '+total(e.rows)+' batches','Load: '+(e.load||0)+' kg, Unload: '+(e.unload||0)+' kg',e.note].join('\n'))}</pre><div class="row"><button data-edit="${esc(e.id)}">Edit</button>${isAdmin?`<button data-del="${esc(e.id)}">Delete</button>`:''}</div></div>`).join('');
+  if(!entries.length){$('report').textContent='No entries for these dates.';return}
+  $('report').innerHTML=`<h3>${esc(title())}</h3>`+cards(entries)+plist(entries)+'<h3>Date-wise details</h3>'+entries.map(e=>`<div class="box"><b>${dmy(e.date)}, Shift ${esc(set.shifts[e.shift])}</b><pre>${esc([...lines(e.rows),'Total: '+total(e.rows),'Load: '+(e.load||0)+' kg, Unload: '+(e.unload||0)+' kg',e.note,e.by?'Saved by: '+e.by:''].filter(Boolean).join('\n'))}</pre><div class="row"><button data-edit="${esc(e.id)}">Edit</button>${isAdmin?`<button data-del="${esc(e.id)}">Delete</button>`:''}</div></div>`).join('');
 }
+$('pdf').onclick=()=>entries.length?window.print():alert('No data');
+$('share').onclick=()=>entries.length?window.open('https://wa.me/?text='+encodeURIComponent([title(),...stats(entries).map(x=>x.join(': ')),...products(entries).map(x=>x.join(': '))].join('\n'))):alert('No data');
+$('excel').onclick=async()=>{
+  if(!entries.length)return alert('No data');
+  try{
+    if(!window.XLSX)await new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';t.onload=ok;t.onerror=()=>no(new Error('Excel library did not load'));document.head.append(t)});
+    const X=window.XLSX,w=X.utils.book_new(),add=(n,a)=>X.utils.book_append_sheet(w,X.utils.aoa_to_sheet(a),n);
+    add('Summary',[[title()],...stats(entries),[],['Product','Production'],...products(entries)]);
+    add('Details',[['Date','Shift','Product','Batch amount','Batch count','Total'],...entries.flatMap(e=>e.rows.map(r=>[dmy(e.date),set.shifts[e.shift],r.name,num(r.batch),num(r.count),round(num(r.batch)*num(r.count))]))]);
+    add('Load Unload',[['Date','Shift','Load','Unload','Notes'],...entries.map(e=>[dmy(e.date),set.shifts[e.shift],num(e.load),num(e.unload),e.note])]);
+    X.writeFile(w,'report-'+$('from').value+'.xlsx');
+  }catch(e){fail(e)}
+};
 $('report').onclick=async ev=>{
   const {edit,del}=ev.target.dataset;
   if(edit){
-    if(dirty&&!confirm('Unsaved Home changes will be lost. Continue?'))return;
+    if(dirty&&!confirm('Unsaved changes will be lost. Continue?'))return;
     [$('date').value,$('shift').value]=edit.split('_');show('home');openEntry().catch(fail);
   }
   if(del&&confirm('Delete this entry?')){
     try{await deleteDoc(ref('entries',del));if(del===last){dirty=false;await openEntry()}await loadMonth()}catch(e){fail(e)}
   }
 };
-$('month').onchange=loadMonth;
-$('byDay').onclick=()=>{view='day';showReport()};
-$('byProduct').onclick=()=>{view='product';showReport()};
+$('month').onchange=()=>{setRange();loadMonth()};
+$('from').onchange=$('to').onchange=loadMonth;
 function show(p){
-  ['home','monthly','settings'].forEach(id=>$(id).hidden=id!==p);
-  if(p==='monthly')loadMonth();
-  if(p==='settings'&&isAdmin)loadMembers().catch(fail);
+  document.querySelector('nav').classList.remove('open');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(p==='yearly'){const y=$('month').value.slice(0,4);$('from').value=y+'-01-01';$('to').value=y+'-12-31';p='monthly';loadMonth()}
+  else if(p==='monthly'){setRange();loadMonth()}
+  ['dash','home','monthly','products_page','users','settings','help'].forEach(id=>$(id).hidden=id!==p);
+  if(p==='products_page')$('plist').innerHTML=set.products.map(x=>`<div class="box">${esc(x.name)}: <b>${esc(x.batch)}</b></div>`).join('')||'No products yet.';
+  if(p==='dash')loadDash().catch(fail);
+  if(p==='users'&&isAdmin)loadMembers().catch(fail);
 }
 async function loadMembers(){
   const s=await getDocs(collection(db,'members'));
-  $('members').innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="box">${esc(m.name)}<br>${esc(m.email)}<button data-id="${esc(d.id)}" data-ok="${m.approved?'':'1'}">${m.approved?'Revoke Approval':'Approve'}</button></div>`}).join('')||'No new users.';
+  $('members').innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="box">${esc(m.name)}<br>${esc(m.email)}<button data-id="${esc(d.id)}" data-ok="${m.approved?'':'1'}">${m.approved?'Revoke':'Approve'}</button></div>`}).join('')||'No users yet.';
 }
 $('members').onclick=async e=>{
   const {id,ok}=e.target.dataset;
   if(!id)return;
   try{await setDoc(ref('members',id),{approved:!!ok},{merge:true});await loadMembers()}catch(x){fail(x)}
 };
-const drawer=$('drawer'),shade=$('drawerShade');
-function closeDrawer(){drawer.classList.remove('open');shade.hidden=true}
-$('menuToggle').onclick=()=>{drawer.classList.toggle('open');shade.hidden=!drawer.classList.contains('open')};
-shade.onclick=closeDrawer;
-drawer.onclick=e=>{if(e.target.dataset.p){show(e.target.dataset.p);closeDrawer()}};
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.p)show(e.target.dataset.p)};
 
-$('saveSet').onclick=async()=>{
+$('saveProd').onclick=$('saveSet').onclick=async()=>{
   const products=$('products').value.split('\n').map(l=>{const [name,batch='']=l.split('=');return{name:name.trim(),batch:String(num(batch.trim()))}}).filter(p=>p.name);
   const next={company:$('company').value.trim()||'Kahena Premix Plant',shifts:[$('s0').value.trim()||'A',$('s1').value.trim()||'B'],products};
   try{
     await setDoc(ref('data','settings'),next);
-    const i=$('shift').value;set=next;applySettings();$('shift').value=i;update();alert('Saved successfully.');
+    const i=$('shift').value;set=next;applySettings();$('shift').value=i;update();alert('Saved');
   }catch(e){fail(e)}
 };
 $('backup').onclick=async()=>{
@@ -239,11 +272,11 @@ $('backup').onclick=async()=>{
 $('restore').onchange=async ev=>{
   try{
     const b=JSON.parse(await ev.target.files[0].text());
-    if(!b.set||!Array.isArray(b.entries))throw new Error('Invalid backup file');
-    if(!confirm('The backup data will replace the current settings and entries. Continue?'))return;
+    if(!b.set||!Array.isArray(b.entries))throw new Error('Wrong file');
+    if(!confirm('Backup will overwrite matching data. Continue?'))return;
     await setDoc(ref('data','settings'),b.set);
     for(const e of b.entries)await setDoc(ref('entries',e.id),e.data);
-    alert('Backup restored successfully.');location.reload();
+    alert('Restored');location.reload();
   }catch(e){fail(e)}
 };
 </script>
