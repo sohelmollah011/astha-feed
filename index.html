@@ -177,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       body { background: #ffffff !important; color: #000000 !important; }
       .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
     }
-  </style>
+  #dashboard-stats-grid article{cursor:pointer}</style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface min-h-[1024px] antialiased transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -980,7 +980,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           '</label>' +
           '<div class="sm:col-span-2 flex flex-col gap-gutter-xs">' +
             '<span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total</span>' +
-            '<div class="font-mono text-mono-md font-semibold text-light-primary dark:text-dark-primary py-gutter-sm tabular-nums">' + fmtNum(total) + ' bags</div>' +
+            '<div class="row-total font-mono text-mono-md font-semibold text-light-primary dark:text-dark-primary py-gutter-sm tabular-nums">' + fmtNum(total) + ' bags</div>' +
           '</div>' +
           '<div class="sm:col-span-1 flex justify-end">' +
             (entryRows.length > 1 ? '<button type="button" onclick="removeProductRow(' + idx + ')" aria-label="Remove product" class="w-9 h-9 rounded-full text-light-error hover:bg-light-error-container/40 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>' : '') +
@@ -1002,7 +1002,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         inp.addEventListener("input", function() {
           var i = Number(inp.getAttribute("data-row-idx"));
           entryRows[i].batchAmount = Number(inp.value || 0);
-          renderProductRows();
+          updateRowTotal(inp, i);
           updateLivePreview();
         });
       });
@@ -1010,10 +1010,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         inp.addEventListener("input", function() {
           var i = Number(inp.getAttribute("data-row-idx"));
           entryRows[i].batchCount = Number(inp.value || 0);
-          renderProductRows();
+          updateRowTotal(inp, i);
           updateLivePreview();
         });
       });
+    }
+
+    function updateRowTotal(inp, i) {
+      var el = inp.closest(".grid").querySelector(".row-total");
+      if (el) el.textContent = fmtNum(Number(entryRows[i].batchAmount || 0) * Number(entryRows[i].batchCount || 0)) + " bags";
+    }
+
+    var editingId = null;
+    function editEntry(id) {
+      var e = appState.entries.find(function(x) { return x.id === id; });
+      if (!e) return;
+      editingId = id;
+      document.getElementById("entry-date").value = e.date;
+      document.getElementById("entry-shift").value = e.shift;
+      document.getElementById("entry-load").value = e.load;
+      document.getElementById("entry-unload").value = e.unload;
+      document.getElementById("entry-notes").value = e.notes || "";
+      entryRows = e.items.map(function(i) { return { productId: i.productId, batchAmount: i.batchAmount, batchCount: i.batchCount }; });
+      navigateTo("production-entry");
+      renderProductRows();
+      updateLivePreview();
+      showToast("Editing " + e.date + " (Shift " + e.shift + "). Press Save to update.");
     }
 
     function removeProductRow(idx) {
@@ -1082,10 +1104,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           total: Number(r.batchAmount || 0) * Number(r.batchCount || 0)
         };
       });
+      var clash = appState.entries.find(function(x) { return x.date === date && x.shift === shift; });
+      if (clash && clash.id !== editingId && !confirm("An entry already exists for this date and shift. Replace it?")) return;
+      editingId = null;
       appState.entries.unshift({ id: "e" + Date.now(), date: date, shift: shift, load: load, unload: unload, notes: notes, items: items });
       persistState();
       showToast("Production entry saved.");
-      resetEntryRows(); renderProductRows(); document.getElementById("entry-load").value = 0; document.getElementById("entry-unload").value = 0; document.getElementById("entry-notes").value = "";
+      resetEntryRows(); renderProductRows(); updateLivePreview(); document.getElementById("entry-load").value = 0; document.getElementById("entry-unload").value = 0; document.getElementById("entry-notes").value = "";
       navigateTo("dashboard");
     });
 
@@ -1161,7 +1186,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           '<td class="px-gutter-md py-gutter-sm font-body text-body-md">' + prods + '</td>' +
           '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums font-semibold">' + fmtNum(sum) + '</td>' +
           '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">' + fmtNum(e.load) + ' / ' + fmtNum(e.unload) + '</td>' +
-          '<td class="no-print px-gutter-md py-gutter-sm text-right">' +
+          '<td class="no-print px-gutter-md py-gutter-sm text-right whitespace-nowrap">' +
+            '<button type="button" onclick="editEntry(\'' + e.id + '\')" aria-label="Edit entry" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-primary hover:bg-light-secondary-container/40"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>' +
             (isAdmin
               ? '<button type="button" onclick="deleteEntry(\'' + e.id + '\')" aria-label="Delete entry" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-error hover:bg-light-error-container/40"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>'
               : '<span class="font-label text-label-md text-light-on-surface-variant">View only</span>') +
@@ -1346,7 +1372,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     var loginModal = document.getElementById("login-modal");
     function openLoginModal() { loginModal.classList.remove("hidden"); loginModal.classList.add("flex"); }
     function closeLoginModal() { loginModal.classList.add("hidden"); loginModal.classList.remove("flex"); }
-    document.getElementById("account-btn").addEventListener("click", openLoginModal);
+    document.getElementById("account-btn").addEventListener("click", function() { if (window.openProfile) openProfile(); else openLoginModal(); });
     document.getElementById("sidebar-login-btn").addEventListener("click", openLoginModal);
     document.getElementById("settings-logout-btn").addEventListener("click", function() { auth.signOut(); });
     document.getElementById("close-login-modal").addEventListener("click", closeLoginModal);
@@ -1419,31 +1445,99 @@ window.persistState=function(){
   appState.entries.forEach(function(e){var o=fromEntry(e);e.by=o.by;cur[e.id]=1;var j=JSON.stringify(o);if(snap.ent[e.id]!==j){snap.ent[e.id]=j;db.doc("entries/"+e.id).set(o).catch(fail)}});
   Object.keys(snap.ent).forEach(function(k){if(!cur[k]){delete snap.ent[k];if(admin)db.doc("entries/"+k).delete().catch(fail)}});
 };
+var profile={},photoTmp=null;
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var cacheKey=function(){return"kpp_cache_"+uid};
+function saveCache(){if(!ready)return;try{localStorage.setItem(cacheKey(),JSON.stringify({a:admin,s:appState.settings,p:appState.products,e:appState.entries,u:appState.users,pr:profile}))}catch(e){}}
+var _p=window.persistState;window.persistState=function(){_p();saveCache()};
+function applyUser(u){appState.currentUser={name:profile.name||u.displayName||u.email,email:u.email,role:admin?"Admin":"General User",status:"Approved"};updateAvatar()}
+function updateAvatar(){var b=$("account-btn"),o=$("kpp-av");if(o)o.remove();if(profile.photo){var i=document.createElement("img");i.id="kpp-av";i.src=profile.photo;i.style.cssText="width:28px;height:28px;border-radius:50%;object-fit:cover;margin-right:6px";b.insertBefore(i,b.firstChild)}}
+/* popup box */
+var ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;z-index:60;background:#0008;display:none;align-items:center;justify-content:center;padding:12px";
+ov.innerHTML='<div id="kpp-box" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface" style="width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:16px;padding:16px;box-shadow:0 10px 40px #0006"></div>';
+document.body.appendChild(ov);
+var box=ov.firstChild,IN="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm",CARD='margin-top:10px;padding:10px;border:1px solid #8a948d66;border-radius:12px';
+var openBox=function(h){box.innerHTML=h;ov.style.display="flex"},closeBox=function(){ov.style.display="none"};
+ov.addEventListener("click",function(e){if(e.target===ov)closeBox()});
+var btn=function(act,label,v,d){return'<button type="button" data-act="'+act+'" data-v="'+esc(v||"")+'" data-d="'+esc(d||"")+'" style="background:#0B5D43;color:#fff;border-radius:8px;padding:6px 14px;font-weight:600">'+label+'</button>'};
+var head=function(t,sub){return'<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="font-headline text-headline-md">'+t+'</h2><button type="button" data-act="close" aria-label="Close" style="font-size:24px;padding:0 8px">×</button></div>'+(sub?'<p style="opacity:.75">'+sub+'</p>':"")};
+var shiftName=function(c){return c==="A"?appState.settings.shiftAName:appState.settings.shiftBName};
+var sumE=function(e){return e.items.reduce(function(a,i){return a+Number(i.total||0)},0)};
+var num=function(v){return fmtNum(v)};
+function showToday(){
+  var t=isoDaysAgo(0),all=0,h=head("Today's Production",t),body="";
+  ["A","B"].forEach(function(c){
+    var e=appState.entries.find(function(x){return x.date===t&&x.shift===c});
+    body+='<div style="'+CARD+'"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+esc(shiftName(c))+'</b>'+(e?btn("edit","Edit",e.id):btn("add","Add entry",c))+'</div>';
+    if(e){all+=sumE(e);body+=e.items.map(function(i){return'<div style="display:flex;justify-content:space-between;padding:3px 0"><span>'+esc(i.name)+' ('+num(i.batchAmount)+' × '+num(i.batchCount)+')</span><b>'+num(i.total)+'</b></div>'}).join("")+'<div style="border-top:1px solid #8a948d66;margin-top:6px;padding-top:6px">Total: <b>'+num(sumE(e))+' bags</b> · Load '+num(e.load)+' kg · Unload '+num(e.unload)+' kg</div>'+(e.notes?'<div style="opacity:.75">Notes: '+esc(e.notes)+'</div>':"")}
+    else body+='<p style="opacity:.75">No entry yet.</p>';
+    body+='</div>'});
+  openBox(h+'<p style="margin-top:8px">Today total: <b>'+num(all)+' bags</b></p>'+body);
+}
+function showLoadUnload(){
+  var dates=[];appState.entries.forEach(function(e){if(dates.indexOf(e.date)<0)dates.push(e.date)});dates.sort().reverse();
+  var h=head("Load & Unload by date","Change a number and press Save. Dashboard and reports update everywhere.");
+  h+=dates.map(function(d){
+    var row=["A","B"].map(function(c){var e=appState.entries.find(function(x){return x.date===d&&x.shift===c});
+      return'<div style="display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;align-items:center;margin-top:6px"><span>'+esc(shiftName(c))+'</span>'+(e?'<input type="number" min="0" step="0.5" data-f="'+c+'-load" value="'+e.load+'" class="'+IN+'" aria-label="Load"><input type="number" min="0" step="0.5" data-f="'+c+'-unload" value="'+e.unload+'" class="'+IN+'" aria-label="Unload">':'<span style="grid-column:span 2;opacity:.6">no entry</span>')+'</div>'}).join("");
+    return'<div data-date="'+d+'" style="'+CARD+'"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+d+'</b>'+btn("savedate","Save","",d)+'</div><div style="display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;opacity:.7;margin-top:6px"><span></span><span>Load (kg)</span><span>Unload (kg)</span></div>'+row+'</div>'}).join("")||'<p>No entries yet.</p>';
+  openBox(h);
+}
+box.addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-act]");if(!b)return;var a=b.dataset.act,v=b.dataset.v;
+  if(a==="close")closeBox();
+  else if(a==="edit"){closeBox();editEntry(v)}
+  else if(a==="add"){closeBox();prefillEntry(isoDaysAgo(0),v)}
+  else if(a==="savedate"){
+    var card=b.closest("[data-date]"),d=b.dataset.d;
+    ["A","B"].forEach(function(c){var e=appState.entries.find(function(x){return x.date===d&&x.shift===c}),l=card.querySelector('[data-f="'+c+'-load"]'),u=card.querySelector('[data-f="'+c+'-unload"]');if(e&&l){e.load=Number(l.value||0);e.unload=Number(u.value||0)}});
+    persistState();renderAll();showToast("Saved "+d)}
+  else if(a==="saveprofile")saveProfile();
+});
+$("dashboard-stats-grid").addEventListener("click",function(ev){
+  var c=ev.target.closest("article");if(!c)return;var l=(c.querySelector("header span")||{}).textContent||"";
+  if(l.indexOf("Today")===0)showToday();else if(/Load|Unload/.test(l))showLoadUnload();
+});
+/* profile */
+function readPhoto(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),m=Math.min(im.width,im.height);c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,200,200);cb(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
+var avatarHtml=function(p,n){return p?'<img src="'+p+'" style="width:96px;height:96px;border-radius:50%;object-fit:cover">':'<div style="width:96px;height:96px;border-radius:50%;background:#17A673;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:700">'+esc((n||"?").charAt(0).toUpperCase())+'</div>'};
+window.openProfile=function(){
+  var u=auth.currentUser;if(!u){openLoginModal();return}
+  photoTmp=profile.photo||"";
+  var f=function(l,id,v,t,ro){return'<label style="display:block;margin-top:10px"><span class="font-label text-label-md">'+l+'</span><input id="'+id+'" type="'+(t||"text")+'" value="'+esc(v)+'" '+(ro?"readonly ":"")+'class="'+IN+'"></label>'};
+  openBox(head("My Profile")+'<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px"><div id="kpp-ph">'+avatarHtml(photoTmp,appState.currentUser.name)+'</div><label style="color:#0B5D43;font-weight:600;cursor:pointer">Change photo<input id="kpp-file" type="file" accept="image/*" style="display:none"></label></div>'+f("Name","kpp-name",profile.name||appState.currentUser.name)+f("Designation","kpp-des",profile.designation||"")+f("Birthday","kpp-bd",profile.birthday||"","date")+f("Email","kpp-em",u.email,"text",1)+f("Role","kpp-rl",appState.currentUser.role,"text",1)+'<div style="margin-top:14px;text-align:right">'+btn("saveprofile","Save profile")+'</div>');
+  $("kpp-file").onchange=function(e){if(e.target.files[0])readPhoto(e.target.files[0],function(d){photoTmp=d;$("kpp-ph").innerHTML=avatarHtml(d)})};
+};
+function saveProfile(){
+  var p={name:$("kpp-name").value.trim(),designation:$("kpp-des").value.trim(),birthday:$("kpp-bd").value,photo:photoTmp||"",email:auth.currentUser.email};
+  db.doc("profiles/"+uid).set(p).then(function(){profile=p;applyUser(auth.currentUser);renderAll();saveCache();closeBox();showToast("Profile saved.")},function(e){showToast("Profile not saved ("+(e.code||e.message)+"). Update the Firestore rules.")});
+}
+/* login + fast load */
 auth.onAuthStateChanged(function(u){
   ready=false;
   if(!u){openLoginModal();return}
+  uid=u.uid;
+  try{var c=JSON.parse(localStorage.getItem(cacheKey())||"null");if(c){admin=c.a;appState.settings=c.s;appState.products=c.p;appState.entries=c.e;appState.users=c.u||[];profile=c.pr||{};applyUser(u);resetEntryRows();closeLoginModal();renderAll()}}catch(e){}
   (async function(){
     try{
-      uid=u.uid;
-      admin=await db.doc("admin/check").get().then(function(){return true},function(e){if(e.code==="permission-denied")return false;throw e});
+      var r=await Promise.all([db.doc("admin/check").get().then(function(){return true},function(e){if(e.code==="permission-denied")return false;throw e}),db.doc("members/"+uid).get()]);
+      admin=r[0];var m=r[1];
       if(!admin){
-        var m=await db.doc("members/"+uid).get();
         if(!m.exists)await db.doc("members/"+uid).set({name:u.displayName||"",email:u.email,approved:false,status:"Pending"});
-        if(!(m.exists&&m.data().approved)){alert("Waiting for admin approval: "+u.email);auth.signOut();return}
+        if(!(m.exists&&m.data().approved)){try{localStorage.removeItem(cacheKey())}catch(e){}alert("Waiting for admin approval: "+u.email);auth.signOut();return}
       }
-      var s=await db.doc("data/settings").get();
-      var st=s.exists?s.data():{};
+      var x=await Promise.all([db.doc("data/settings").get(),db.collection("entries").get(),admin?db.collection("members").get():null,db.doc("profiles/"+uid).get().then(function(d){return d.exists?d.data():{}},function(){return{}})]);
+      var st=x[0].exists?x[0].data():{};
       appState.settings={companyName:st.company||"Kahena Premix Plant",shiftAName:(st.shifts||[])[0]||"Shift A",shiftBName:(st.shifts||[])[1]||"Shift B"};
       appState.products=(st.products||[]).map(function(p,i){return{id:"p"+i,name:p.name,batchAmount:+p.batch||0}});
-      var es=await db.collection("entries").get();
       appState.entries=[];snap.ent={};
-      es.forEach(function(x){var e=toEntry(x.id,x.data());appState.entries.push(e);snap.ent[e.id]=JSON.stringify(fromEntry(e))});
+      x[1].forEach(function(d){var e=toEntry(d.id,d.data());appState.entries.push(e);snap.ent[e.id]=JSON.stringify(fromEntry(e))});
       appState.entries.sort(function(a,b){return a.id<b.id?1:-1});
       appState.users=[];snap.mem={};
-      if(admin){var ms=await db.collection("members").get();ms.forEach(function(x){var v=x.data();var stt=v.status||(v.approved?"Approved":"Pending");appState.users.push({id:x.id,name:v.name||v.email,email:v.email,role:"General User",status:stt});snap.mem[x.id]=stt})}
+      if(x[2])x[2].forEach(function(d){var v=d.data(),t=v.status||(v.approved?"Approved":"Pending");appState.users.push({id:d.id,name:v.name||v.email,email:v.email,role:"General User",status:t});snap.mem[d.id]=t});
       snap.set=JSON.stringify(setDoc());
-      appState.currentUser={name:u.displayName||u.email,email:u.email,role:admin?"Admin":"General User",status:"Approved"};
-      ready=true;resetEntryRows();closeLoginModal();renderAll();
+      profile=x[3];applyUser(u);
+      ready=true;resetEntryRows();closeLoginModal();renderAll();saveCache();
     }catch(e){fail(e)}
   })();
 });
